@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinique Valmont · Medicina Estética y Láser en Manizales</title>
+  <meta name="description" content="Medicina estética avanzada, dermatología láser y valoración médica en Manizales. Agenda tu consulta en Clinique Valmont, Av. Santander # 54-20.">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / Vista previa para WhatsApp y redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clinique Valmont">
+  <meta property="og:title" content="Clinique Valmont · Medicina Estética y Láser en Manizales">
+  <meta property="og:description" content="Medicina estética avanzada, dermatología láser y atención médica personalizada en Manizales. Agenda tu cita ahora.">
+  <meta property="og:image" content="https://clinique-valmont.vercel.app/og-valmont.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clinique Valmont · Medicina Estética y Láser en Manizales">
+  <meta name="twitter:description" content="Medicina estética avanzada, dermatología láser y atención médica personalizada en Manizales.">
+  <meta name="twitter:image" content="https://clinique-valmont.vercel.app/og-valmont.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #04091a;
+      --bg-navy: #0b1630;
+      --header-blue: rgba(14, 29, 64, 0.92);
+      --rose-gold: #e8b4b8;
+      --cyan-neon: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.55s ease;
+    }
+
+    /* Fondo azul muy oscuro profundo exclusivo al entrar al apartado de Búsquedas */
+    body.search-mode {
+      background-color: #01030a !important;
+    }
+
+    body.search-mode #orb-canvas {
+      opacity: 0;
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== FONDO DE ORBES (SIEMPRE pointer-events: none) ==================== */
+    #orb-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    /* ==================== ORBES GIGANTES DE SIRENA EN EL CENTRO (VIEW-MENU) ==================== */
+    .ambulance-center-sirens {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .siren-orb-red {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 23, 68, 0.65) 0%, rgba(255, 23, 68, 0.22) 45%, rgba(255, 23, 68, 0) 75%);
+      filter: blur(28px);
+      animation: highSpeedSirenRed 0.65s infinite alternate ease-in-out;
+    }
+
+    .siren-orb-blue {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 145, 255, 0.72) 0%, rgba(0, 145, 255, 0.25) 45%, rgba(0, 145, 255, 0) 75%);
+      filter: blur(28px);
+      animation: highSpeedSirenBlue 0.65s infinite alternate ease-in-out;
+    }
+
+    @keyframes highSpeedSirenRed {
+      0% { transform: scale(1.22); opacity: 0.96; }
+      100% { transform: scale(0.75); opacity: 0.14; }
+    }
+
+    @keyframes highSpeedSirenBlue {
+      0% { transform: scale(0.75); opacity: 0.14; }
+      100% { transform: scale(1.22); opacity: 0.96; }
+    }
+
+    /* ==================== CABECERA DISTINTIVA SIN ANIMACIÓN ==================== */
+    .brand-header {
+      background-color: var(--header-blue);
+      border-bottom: 1px solid rgba(232, 180, 184, 0.28);
+      position: relative;
+      z-index: 30;
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.7);
+    }
+
+    /* ==================== ANIMACIÓN ÚNICA EN HOVER PARA TODAS LAS OPCIONES ==================== */
+    .interactive-option {
+      cursor: pointer;
+      position: relative;
+      z-index: 20;
+      overflow: hidden;
+      transform: scale(1) translateY(0);
+      transition:
+        transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .interactive-option::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(232, 180, 184, 0.18) 45%,
+        rgba(56, 189, 248, 0.22) 55%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+
+    .interactive-option:hover {
+      transform: scale(1.075) translateY(-4px);
+      border-color: rgba(232, 180, 184, 0.85) !important;
+      box-shadow:
+        0 18px 38px -8px rgba(2, 6, 23, 0.85),
+        0 0 24px rgba(232, 180, 184, 0.35),
+        0 0 38px rgba(56, 189, 248, 0.2);
+      z-index: 25;
+    }
+
+    .interactive-option:hover::after {
+      left: 145%;
+    }
+
+    .interactive-option:active {
+      transform: scale(0.98) translateY(0);
+    }
+
+    /* ==================== PANELES GLASSMORPHISM ==================== */
+    .glass-card {
+      background: rgba(12, 23, 50, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 180, 184, 0.22);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+    }
+
+    /* ==================== CONTROL ESTRICTO DE VISTAS ==================== */
+    .view-section {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+    }
+    .view-section.active {
+      display: flex;
+      flex-direction: column;
+      animation: viewFadeIn 0.38s ease forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CARRETERA CON CÁMARA DE SEGUIMIENTO (6s ON / 3s OFF = 9s) ==================== */
+    .road-track {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(180deg, #020510 0%, #071028 58%, #111827 60%, #050914 100%);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.38);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      pointer-events: none;
+      box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Paralaje lejano: silueta de ciudad/árboles pasando hacia atrás */
+    .parallax-skyline {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      width: 200%;
+      height: 46px;
+      background-image:
+        linear-gradient(90deg, transparent 0 4%, rgba(15, 23, 42, 0.85) 4% 9%, transparent 9% 16%, rgba(15, 23, 42, 0.75) 16% 24%, transparent 24% 33%, rgba(15, 23, 42, 0.9) 33% 39%, transparent 39% 50%),
+        radial-gradient(circle at 12% 100%, rgba(15, 23, 42, 0.95) 16px, transparent 17px),
+        radial-gradient(circle at 29% 100%, rgba(15, 23, 42, 0.95) 20px, transparent 21px),
+        radial-gradient(circle at 46% 100%, rgba(15, 23, 42, 0.95) 14px, transparent 15px);
+      background-size: 50% 100%;
+      animation: parallaxFar 3.2s linear infinite;
+    }
+
+    @keyframes parallaxFar {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Postes de luz pasando rápido hacia atrás */
+    .parallax-poles {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      width: 200%;
+      height: 62px;
+      background-image:
+        linear-gradient(90deg, rgba(148, 163, 184, 0.35) 0 3px, transparent 3px 25%),
+        radial-gradient(ellipse 14px 4px at 4px 4px, rgba(254, 240, 138, 0.6) 0%, transparent 100%);
+      background-size: 25% 100%;
+      animation: roadFastScroll 0.85s linear infinite;
+    }
+
+    /* Líneas de carretera a alta velocidad */
+    .road-dashes {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      width: 200%;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, rgba(248, 250, 252, 0.85) 0 36px, transparent 36px 76px);
+      animation: roadFastScroll 0.42s linear infinite;
+    }
+
+    @keyframes roadFastScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-76px); }
+    }
+
+    /* Cámara fija siguiendo a la ambulancia en el centro horizontal con leve vibración de suspensión */
+    .ambulance-tracking-rig {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: chassisSuspension 0.24s ease-in-out infinite alternate;
+      z-index: 5;
+    }
+
+    @keyframes chassisSuspension {
+      0% { transform: translate(-50%, 0px) rotate(-0.3deg); }
+      100% { transform: translate(-49.6%, -2px) rotate(0.4deg); }
+    }
+
+    /* Destello volumétrico ambiental de sirena sobre la carretera (6s ON / 3s OFF) */
+    .siren-ambient-wash {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      width: 340px;
+      height: 110px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sirenAmbientCycle 9s infinite;
+      filter: blur(18px);
+      z-index: 3;
+    }
+
+    @keyframes sirenAmbientCycle {
+      0%, 6%, 12%, 18%, 24%, 30%, 36%, 42%, 48%, 54%, 60%, 66% {
+        background: radial-gradient(circle, rgba(255, 23, 68, 0.68) 0%, rgba(239, 68, 68, 0) 72%);
+        opacity: 1;
+      }
+      3%, 9%, 15%, 21%, 27%, 33%, 39%, 45%, 51%, 57%, 63% {
+        background: radial-gradient(circle, rgba(0, 145, 255, 0.74) 0%, rgba(56, 189, 248, 0) 72%);
+        opacity: 1;
+      }
+      66.7%, 100% {
+        opacity: 0;
+      }
+    }
+
+    /* Baliza superior de alta potencia */
+    .siren-top-glow {
+      animation: sirenTopCycle 9s infinite;
+    }
+
+    @keyframes sirenTopCycle {
+      0%, 6%, 12%, 18%, 24%, 30%, 36%, 42%, 48%, 54%, 60%, 66% {
+        fill: #ff1744;
+        filter: drop-shadow(0 0 12px #ff1744) drop-shadow(0 0 26px #ff1744) drop-shadow(0 0 38px #ffffff);
+        opacity: 1;
+      }
+      3%, 9%, 15%, 21%, 27%, 33%, 39%, 45%, 51%, 57%, 63% {
+        fill: #0091ff;
+        filter: drop-shadow(0 0 12px #0091ff) drop-shadow(0 0 26px #38bdf8) drop-shadow(0 0 38px #ffffff);
+        opacity: 1;
+      }
+      66.7%, 100% {
+        fill: #334155;
+        filter: none;
+        opacity: 0.3;
+      }
+    }
+
+    /* Haz de luz delantero ultra potente iluminando el asfalto (6s ON / 3s OFF) */
+    .headlight-beam {
+      animation: headlightCycle 9s infinite;
+    }
+
+    @keyframes headlightCycle {
+      0%, 66.5% { opacity: 1; filter: drop-shadow(0 0 14px rgba(254, 249, 195, 0.95)); }
+      66.7%, 100% { opacity: 0; filter: none; }
+    }
+
+    /* ==================== ANIMACIÓN DE PULSO ECG EN CONSULTAS ==================== */
+    .ecg-line-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: ecgSweep 2.4s linear infinite;
+    }
+
+    .ecg-urgent .ecg-line-path {
+      animation-duration: 1.05s;
+      stroke: #fb7185;
+      filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.9));
+    }
+
+    @keyframes ecgSweep {
+      0% { stroke-dashoffset: 420; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .heart-pulse-orb {
+      animation: heartOrbBeat 1.8s ease-in-out infinite;
+    }
+    .ecg-urgent .heart-pulse-orb {
+      animation-duration: 0.75s;
+    }
+
+    @keyframes heartOrbBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.16); }
+      45% { transform: scale(0.96); }
+      65% { transform: scale(1.1); }
+    }
+
+    /* ==================== ANIMACIÓN AMBULANCIA EN RECOPILACIÓN ==================== */
+    .loading-ambulance-drive {
+      animation: loadingDrive 2.5s ease-in-out infinite;
+    }
+    @keyframes loadingDrive {
+      0% { transform: translateX(-140px); }
+      50% { transform: translateX(0px); }
+      100% { transform: translateX(140px); }
+    }
+
+    .siren-fast {
+      animation: sirenFastFlash 0.45s infinite alternate;
+    }
+    @keyframes sirenFastFlash {
+      0% { fill: #ef4444; filter: drop-shadow(0 0 10px #ef4444); }
+      100% { fill: #38bdf8; filter: drop-shadow(0 0 10px #38bdf8); }
+    }
+
+    .heart-logo-glow {
+      filter: drop-shadow(0 0 8px rgba(232, 180, 184, 0.55));
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-400/30 selection:text-pink-100">
+
+  <!-- FONDO ANIMADO DE ORBES (8 orbes pequeños coloridos + 4 orbes gigantes sutiles) -->
+  <canvas id="orb-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 1: INICIO (view-home)                                                           -->
+  <!-- ==================================================================================== -->
+  <section id="view-home" class="view-section active">
+    
+    <!-- Barra superior azul más claro sin animación (sin texto "inicio" ni línea flotante) -->
+    <header class="brand-header px-5 sm:px-10 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo Corazón Estético Rose Gold + Nombre de la empresa -->
+        <button type="button" onclick="navigateTo('view-home')" class="interactive-option flex items-center gap-3.5 text-left rounded-2xl px-2.5 py-1.5 border border-transparent">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#091229] border border-[#e8b4b8]/45 flex items-center justify-center shadow-inner">
+            <svg class="w-8 h-8 heart-logo-glow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="roseGoldGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fbcfe8"/>
+                  <stop offset="50%" stop-color="#e8b4b8"/>
+                  <stop offset="100%" stop-color="#e11d48"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 53C32 53 10 39.2 10 22.8C10 15.6 15.6 10.5 22.2 10.5C26.5 10.5 30.2 12.8 32 16.2C33.8 12.8 37.5 10.5 41.8 10.5C48.4 10.5 54 15.6 54 22.8C54 39.2 32 53 32 53Z" stroke="url(#roseGoldGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 25C22 20.5 25.8 17.5 29.8 19.2C32.5 20.4 33.8 24.5 30.5 28.5C27.2 32.5 21 36.5 32 45.5" stroke="url(#roseGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="43" cy="20" r="1.8" fill="#fbcfe8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif-brand text-xl sm:text-2xl md:text-3xl font-bold tracking-wider text-white">
+              CLINIQUE <span class="text-[#e8b4b8]">VALMONT</span>
+            </span>
+            <p class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-slate-300/85">Medicina Estética y Láser</p>
+          </div>
+        </button>
+
+        <!-- Botón Menú de 3 líneas (hamburguesa) -> VIEW 2 -->
+        <button type="button" id="btn-menu" onclick="navigateTo('view-menu')" aria-label="Abrir buscador y menú" title="Abrir buscador clínico"
+          class="interactive-option group flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#192c5c] hover:bg-[#223b7a] border border-[#e8b4b8]/45 text-slate-100 shadow-lg">
+          <div class="w-6 h-5 flex flex-col justify-between items-end pointer-events-none">
+            <span class="w-6 h-0.5 bg-[#e8b4b8] rounded-full transition-all group-hover:w-5"></span>
+            <span class="w-4 h-0.5 bg-sky-300 rounded-full transition-all group-hover:w-6"></span>
+            <span class="w-5 h-0.5 bg-[#e8b4b8] rounded-full transition-all group-hover:w-4"></span>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Cuerpo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-10 py-8 sm:py-10 flex flex-col justify-between gap-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        
+        <!-- Panel Izquierdo: Descripción de la clínica + Localización -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8b4b8]/12 border border-[#e8b4b8]/35 text-[#e8b4b8] text-xs font-semibold tracking-wide mb-5">
+              <span class="w-2 h-2 rounded-full bg-[#e8b4b8]"></span>
+              Excelencia Médica &amp; Bienestar Integral
+            </div>
+            
+            <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
+              Clinique Valmont: Medicina Estética y Láser en Manizales
+            </h1>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+              En <strong class="text-white font-semibold">Clinique Valmont</strong> fusionamos la precisión de la medicina estética avanzada con la calidez de un espacio diseñado para tu tranquilidad. Contamos con tecnología láser de última generación, protocolos dermatológicos personalizados y especialistas certificados comprometidos con realzar tu belleza natural de manera segura y armónica.
+            </p>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6">
+              Cada consulta se realiza bajo estrictos estándares clínicos, brindando diagnósticos integrales y seguimiento continuo para tu salud y bienestar.
+            </p>
+          </div>
+
+          <!-- Localización en Manizales, Colombia -->
+          <div class="pt-5 border-t border-slate-700/60">
+            <div class="interactive-option flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#081024]/85 rounded-2xl p-4 border border-sky-400/25" onclick="navigateTo('view-consultas')">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 text-sky-300 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-0.5">Localización</h3>
+                  <p class="text-sm text-slate-200 font-medium">Av. Santander # 54-20, Torre Médica Valmont, Manizales, Caldas</p>
+                  <p class="text-xs text-slate-400">Horario: Lunes a Sábado · 8:00 AM – 8:00 PM · Tel: +57 (606) 890 4420</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 rounded-full self-start sm:self-center shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Abierto ahora
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Dos perspectivas de Clinique Valmont -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          
+          <!-- Imagen 1: Vista Principal — Recepción -->
+          <div onclick="navigateTo('view-consultorio')" class="interactive-option cursor-pointer glass-card rounded-3xl p-3.5 group overflow-hidden flex-1 flex flex-col">
+            <div class="relative rounded-2xl overflow-hidden h-48 sm:h-52 bg-[#131c38]">
+              <svg role="img" aria-label="Recepción principal de Clinique Valmont en Manizales" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="marbleWall" x1="0" y1="0" x2="600" y2="320" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8f5f2"/>
+                    <stop offset="50%" stop-color="#efe8e0"/>
+                    <stop offset="100%" stop-color="#e3d7ca"/>
+                  </linearGradient>
+                  <linearGradient id="woodDesk" x1="150" y1="190" x2="450" y2="290" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#d6b48c"/>
+                    <stop offset="50%" stop-color="#c39a6b"/>
+                    <stop offset="100%" stop-color="#a67c52"/>
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="320" fill="url(#marbleWall)"/>
+                <rect x="24" y="25" width="90" height="210" rx="4" fill="#ffffff" fill-opacity="0.7" stroke="#d6ccc2" stroke-width="2"/>
+                <line x1="69" y1="25" x2="69" y2="235" stroke="#d6ccc2" stroke-width="2"/>
+                <rect x="165" y="20" width="270" height="200" fill="#fffcf9" stroke="#e6ccb2" stroke-width="3"/>
+                <path d="M180 45 Q250 90 310 60 T420 140" stroke="#d4a373" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+                <path d="M300 96C300 96 276 81 276 64C276 56 282 51 289 51C294 51 298 53.5 300 57C302 53.5 306 51 311 51C318 51 324 56 324 64C324 81 300 96 300 96Z" stroke="#c98a7c" stroke-width="2.8" fill="none"/>
+                <text x="300" y="122" text-anchor="middle" fill="#4a3f3a" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="2">CLINIQUE VALMONT</text>
+                <text x="300" y="137" text-anchor="middle" fill="#8c7a70" font-family="sans-serif" font-size="7.5" letter-spacing="2.5">MEDICINA ESTÉTICA Y LÁSER</text>
+                <rect x="0" y="235" width="600" height="85" fill="#e5d5c3"/>
+                <rect x="145" y="185" width="310" height="75" rx="18" fill="url(#woodDesk)"/>
+                <rect x="140" y="180" width="320" height="10" rx="5" fill="#ffffff"/>
+                <rect x="35" y="215" width="85" height="65" rx="22" fill="#c8b6a6"/>
+                <rect x="480" y="215" width="85" height="65" rx="22" fill="#b5838d"/>
+                <rect x="495" y="165" width="26" height="35" rx="6" fill="#ffffff"/>
+                <circle cx="508" cy="148" r="22" fill="#6b9080" fill-opacity="0.85"/>
+                <circle cx="496" cy="154" r="14" fill="#a4c3b2" fill-opacity="0.85"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#04091a]/80 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute bottom-3 left-3.5 text-xs font-semibold text-white bg-[#091229]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#e8b4b8]/35">
+                Vista Principal — Recepción
+              </span>
+            </div>
+          </div>
+
+          <!-- Imagen 2: Segunda Perspectiva — Sala y Atención -->
+          <div onclick="navigateTo('view-consultorio')" class="interactive-option cursor-pointer glass-card rounded-3xl p-3.5 group overflow-hidden flex-1 flex flex-col">
+            <div class="relative rounded-2xl overflow-hidden h-48 sm:h-52 bg-[#131c38]">
+              <svg role="img" aria-label="Sala clínica de procedimientos y tecnología láser en Clinique Valmont" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="suiteBg" x1="0" y1="0" x2="600" y2="320" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f3ece4"/>
+                    <stop offset="100%" stop-color="#dfd3c3"/>
+                  </linearGradient>
+                  <linearGradient id="bedGrad" x1="180" y1="160" x2="420" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#f1ebe5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="320" fill="url(#suiteBg)"/>
+                <path d="M190 240 V110 A110 110 0 0 1 410 110 V240" fill="#faf6f2" stroke="#d49a89" stroke-width="4"/>
+                <rect x="0" y="240" width="600" height="80" fill="#cbbba8"/>
+                <path d="M175 195 L265 150 L395 190 L385 215 L255 180 L185 215 Z" fill="url(#bedGrad)" stroke="#d6ccc2" stroke-width="2"/>
+                <rect x="260" y="195" width="45" height="60" rx="8" fill="#b08968"/>
+                <rect x="230" y="250" width="105" height="12" rx="6" fill="#d49a89"/>
+                <rect x="430" y="125" width="58" height="125" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="440" y="138" width="38" height="26" rx="5" fill="#0f172a"/>
+                <path d="M446 151 H454 L458 144 L463 158 L467 151 H473" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M430 155 Q390 130 355 162" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <circle cx="353" cy="164" r="6" fill="#e8b4b8"/>
+                <line x1="120" y1="0" x2="120" y2="85" stroke="#b08968" stroke-width="2"/>
+                <ellipse cx="120" cy="90" rx="34" ry="10" fill="#e6ccb2" stroke="#c98a7c" stroke-width="2"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#04091a]/80 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute bottom-3 left-3.5 text-xs font-semibold text-white bg-[#091229]/85 backdrop-blur-md px-3 py-1 rounded-full border border-sky-400/35">
+                Segunda Perspectiva — Sala y Atención
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Botones Inferiores: "Consultorio" -> VIEW 3 y "Consúltame" -> VIEW 4 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+        <button type="button" id="btn-go-consultorio" onclick="navigateTo('view-consultorio')"
+          class="interactive-option group rounded-2xl p-5 bg-gradient-to-r from-[#132554] to-[#1b3473] border border-sky-400/45 shadow-xl flex items-center justify-between text-left">
+          <div class="flex items-center gap-4 pointer-events-none">
+            <div class="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg sm:text-xl font-bold text-white tracking-wide">Consultorio</span>
+              <span class="text-xs text-sky-200/85">Explora nuestras áreas y especialidades médicas</span>
+            </div>
+          </div>
+          <span class="text-sky-300 text-xl font-bold transition-transform group-hover:translate-x-1 pointer-events-none">→</span>
+        </button>
+
+        <button type="button" id="btn-go-consultas" onclick="navigateTo('view-consultas')"
+          class="interactive-option group rounded-2xl p-5 bg-gradient-to-r from-[#2a1938] to-[#3f214d] border border-[#e8b4b8]/55 shadow-xl flex items-center justify-between text-left">
+          <div class="flex items-center gap-4 pointer-events-none">
+            <div class="w-12 h-12 rounded-xl bg-[#e8b4b8]/20 border border-[#e8b4b8]/45 flex items-center justify-center text-[#e8b4b8]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg sm:text-xl font-bold text-white tracking-wide">Consúltame</span>
+              <span class="text-xs text-pink-200/85">Atención prioritaria, urgencias y agenda de citas</span>
+            </div>
+          </div>
+          <span class="text-[#e8b4b8] text-xl font-bold transition-transform group-hover:translate-x-1 pointer-events-none">→</span>
+        </button>
+      </div>
+
+    </main>
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 2: APARTADO DE BÚSQUEDA REORGANIZADO SEGÚN EL BOCETO (view-menu)                -->
+  <!-- ==================================================================================== -->
+  <section id="view-menu" class="view-section justify-center px-4 sm:px-8 py-6 sm:py-10">
+    
+    <!-- Dos orbes grandes luminosos en el centro simulando sirenas de ambulancia a toda prisa -->
+    <div class="ambulance-center-sirens" aria-hidden="true">
+      <div class="siren-orb-red"></div>
+      <div class="siren-orb-blue"></div>
+    </div>
+
+    <!-- Contenedor Principal (Frame reorganizado fiel al boceto) -->
+    <div class="relative z-20 max-w-4xl w-full mx-auto bg-[#04091a]/88 backdrop-blur-xl rounded-3xl p-5 sm:p-8 border-2 border-[#e8b4b8]/45 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col justify-between gap-6">
+      
+      <!-- 1. PARTE SUPERIOR: Cámara siguiendo a la ambulancia con luces potentes y SIN texto -->
+      <div>
+        <div class="road-track" aria-label="Animación de ambulancia en ruta">
+          <div class="parallax-skyline"></div>
+          <div class="parallax-poles"></div>
+          <div class="road-dashes"></div>
+          <div class="siren-ambient-wash"></div>
+
+          <div class="ambulance-tracking-rig">
+            <svg width="240" height="72" viewBox="0 0 240 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Haz principal potente -->
+                <linearGradient id="powerfulHeadlightMain" x1="112" y1="45" x2="238" y2="45" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+                  <stop offset="28%" stop-color="#fef08a" stop-opacity="0.78"/>
+                  <stop offset="70%" stop-color="#fde047" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+                </linearGradient>
+                <!-- Reflejo de luz sobre el asfalto -->
+                <linearGradient id="asphaltLightReflection" x1="112" y1="62" x2="235" y2="62" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Cono de luz largo y expansivo -->
+              <polygon class="headlight-beam" points="112,41 238,16 238,68 112,51" fill="url(#powerfulHeadlightMain)"/>
+              <!-- Haz de suelo iluminando el camino -->
+              <polygon class="headlight-beam" points="112,51 235,58 235,68 112,56" fill="url(#asphaltLightReflection)"/>
+
+              <!-- Baliza superior luminosa -->
+              <rect class="siren-top-glow" x="54" y="10" width="18" height="8" rx="4" fill="#ff1744"/>
+
+              <!-- Carrocería ambulancia centrada en cámara -->
+              <path d="M16 22C16 19.7909 17.7909 18 20 18H82L104 31H112C114.209 31 116 32.7909 116 35V51C116 53.2091 114.209 55 112 55H20C17.7909 55 16 53.2091 16 51V22Z" fill="#f8fafc"/>
+              <rect x="16" y="38" width="100" height="6" fill="#ef4444"/>
+              <!-- Cruz médica -->
+              <rect x="42" y="23" width="5" height="14" rx="1" fill="#ef4444"/>
+              <rect x="37.5" y="27.5" width="14" height="5" rx="1" fill="#ef4444"/>
+              <!-- Parabrisas -->
+              <path d="M82 21H80V31H101L82 21Z" fill="#0f172a"/>
+              <!-- Foco delantero brillante -->
+              <circle class="headlight-beam" cx="114" cy="46" r="4.5" fill="#ffffff"/>
+              <!-- Ruedas -->
+              <circle cx="36" cy="55" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+              <circle cx="95" cy="55" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. JUSTO DEBAJO DE LA CARRETERA: Interfaz del buscador (Input izquierda + Botón Buscar derecha) -->
+      <div class="bg-[#060d22]/92 p-4 sm:p-5 rounded-2xl border border-sky-400/35 shadow-inner">
+        <label for="search-input" class="block text-xs uppercase tracking-[0.2em] text-sky-300 font-bold mb-2.5">
+          Interfaz del Buscador
+        </label>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input id="search-input" type="text"
+            placeholder="Escribe tratamiento, especialidad, doctor o urgencia..."
+            oninput="executeSearch()"
+            onkeyup="if(event.key === 'Enter') executeSearch()"
+            class="flex-1 rounded-2xl bg-[#09132e] border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/30 text-white placeholder-slate-400 px-5 py-3.5 text-sm sm:text-base outline-none transition"/>
+          <button type="button" onclick="executeSearch()"
+            class="interactive-option px-8 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold tracking-wide shadow-lg border border-sky-300/40 shrink-0">
+            Buscar
+          </button>
+        </div>
+
+        <!-- Filtros rápidos interactivos -->
+        <div class="flex flex-wrap items-center gap-2 mt-3.5">
+          <span class="text-xs text-slate-400">Accesos rápidos:</span>
+          <button type="button" onclick="quickSearch('Láser')" class="interactive-option text-xs px-3 py-1 rounded-full bg-slate-900/95 text-sky-300 border border-sky-400/35">Láser CO2</button>
+          <button type="button" onclick="quickSearch('Dermatología')" class="interactive-option text-xs px-3 py-1 rounded-full bg-slate-900/95 text-pink-300 border border-pink-400/35">Dermatología</button>
+          <button type="button" onclick="quickSearch('Urgencias')" class="interactive-option text-xs px-3 py-1 rounded-full bg-slate-900/95 text-rose-300 border border-rose-400/35">Urgencias 24/7</button>
+          <button type="button" onclick="quickSearch('Cirugía')" class="interactive-option text-xs px-3 py-1 rounded-full bg-slate-900/95 text-indigo-300 border border-indigo-400/35">Cirugía Plástica</button>
+        </div>
+      </div>
+
+      <!-- 3. PANEL DE RESULTADOS / AYUDADOR (Oculto por defecto; solo aparece cuando el usuario escribe algo) -->
+      <div id="search-results-panel" class="hidden bg-[#060d22]/94 rounded-2xl p-5 border border-[#e8b4b8]/35 flex-col justify-between transition-all duration-300">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-700/70">
+          <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#e8b4b8]">
+            Panel de Resultados de Búsqueda
+          </h3>
+          <span id="search-count" class="text-xs text-sky-300 font-semibold"></span>
+        </div>
+        <div id="search-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 4. PIE DEL CONTENEDOR (Logo circular izquierda + Nombre empresa centro-derecha + Volver al Inicio) -->
+      <div class="pt-4 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <!-- Logo circular -->
+          <div class="w-12 h-12 rounded-full bg-[#091229] border-2 border-[#e8b4b8]/60 flex items-center justify-center shadow-lg">
+            <svg class="w-7 h-7 heart-logo-glow" viewBox="0 0 64 64" fill="none">
+              <path d="M32 53C32 53 10 39.2 10 22.8C10 15.6 15.6 10.5 22.2 10.5C26.5 10.5 30.2 12.8 32 16.2C33.8 12.8 37.5 10.5 41.8 10.5C48.4 10.5 54 15.6 54 22.8C54 39.2 32 53 32 53Z" stroke="#e8b4b8" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Nombre de la empresa -->
+          <div>
+            <span class="font-serif-brand text-2xl font-bold tracking-wider text-white block leading-none">
+              Clinique <span class="text-[#e8b4b8]">Valmont</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-slate-400">Medicina Estética y Láser</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="navigateTo('view-home')"
+          class="interactive-option px-6 py-2.5 rounded-2xl bg-[#162857] hover:bg-[#1f3775] border border-[#e8b4b8]/50 text-white text-sm font-bold shadow-lg">
+          ← Volver
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 3: NUESTRO CONSULTORIO MÉDICO (view-consultorio)                                -->
+  <!-- ==================================================================================== -->
+  <section id="view-consultorio" class="view-section">
+    
+    <header class="brand-header px-5 sm:px-10 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-sky-300 font-semibold">Especialidades &amp; Áreas</span>
+          <h2 class="font-serif-brand text-2xl sm:text-3xl font-bold text-white">Nuestro Consultorio Médico</h2>
+        </div>
+
+        <button type="button" onclick="navigateTo('view-home')" class="interactive-option flex items-center gap-3 cursor-pointer rounded-2xl px-3 py-1.5 border border-transparent">
+          <div class="text-right hidden sm:block">
+            <span class="block font-serif-brand text-lg font-bold text-white">CLINIQUE <span class="text-[#e8b4b8]">VALMONT</span></span>
+            <span class="block text-[10px] uppercase tracking-widest text-[#e8b4b8]">Medicina Estética</span>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-[#091229] border border-[#e8b4b8]/40 flex items-center justify-center">
+            <svg class="w-7 h-7 heart-logo-glow" viewBox="0 0 64 64" fill="none">
+              <path d="M32 53C32 53 10 39.2 10 22.8C10 15.6 15.6 10.5 22.2 10.5C26.5 10.5 30.2 12.8 32 16.2C33.8 12.8 37.5 10.5 41.8 10.5C48.4 10.5 54 15.6 54 22.8C54 39.2 32 53 32 53Z" stroke="#e8b4b8" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-10 py-8 flex flex-col justify-between gap-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        
+        <!-- Columna Izquierda: 4 Apartados médicos interactivos + Flecha abajo (3 grupos) -->
+        <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-xs uppercase tracking-wider text-slate-300 font-semibold" id="roles-subtitle">
+              Selecciona un departamento médico:
+            </p>
+            <span id="cycle-indicator" class="text-xs px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+              Grupo 1 de 3
+            </span>
+          </div>
+
+          <div id="roles-container" class="flex flex-col gap-3.5"></div>
+
+          <!-- Descripción del rol seleccionado -->
+          <div id="role-detail-box" class="hidden mt-5 p-5 rounded-2xl bg-[#081126]/90 border border-[#e8b4b8]/45 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#e8b4b8]">Descripción del Rol y Especialidad</span>
+              <span id="role-specialist-badge" class="text-xs text-sky-300 bg-sky-500/15 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <p id="role-description-text" class="text-sm text-slate-200 leading-relaxed mb-4"></p>
+            
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="cancelRoleSelection()"
+                class="interactive-option px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-xs font-semibold text-white">
+                Cancelar / Ver todos
+              </button>
+              <button type="button" onclick="navigateTo('view-consultas')"
+                class="interactive-option px-4 py-2 rounded-xl bg-[#e8b4b8] text-[#091229] text-xs font-bold border border-white/40">
+                Agendar en esta área →
+              </button>
+            </div>
+          </div>
+
+          <!-- Botón de flecha abajo: intercambia entre 3 grupos de roles -->
+          <div id="cycle-arrow-wrapper" class="mt-6 flex flex-col items-center">
+            <button type="button" id="cycle-arrow-btn" onclick="cycleRolesGroup()" title="Ver otros roles del consultorio"
+              class="interactive-option w-12 h-12 rounded-full bg-[#162857] hover:bg-sky-500/30 border border-sky-400/45 flex items-center justify-center text-sky-300 shadow-lg">
+              <svg id="cycle-arrow-icon" class="w-6 h-6 pointer-events-none transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <span class="text-[11px] text-slate-400 mt-1.5">Explorar más roles clínicos (3 grupos)</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Imágenes referentes al rol tocado -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <div class="glass-card rounded-3xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="role-visual-title" class="text-sm font-bold uppercase tracking-wider text-sky-300">
+                Vista Previa de Instalaciones
+              </h3>
+              <span class="text-xs text-slate-400">Clinique Valmont</span>
+            </div>
+
+            <div id="role-img-1" class="interactive-option rounded-2xl overflow-hidden h-48 bg-[#0b1530] border border-slate-700/60 mb-4 flex items-center justify-center"></div>
+            <div id="role-img-2" class="interactive-option rounded-2xl overflow-hidden h-48 bg-[#0b1530] border border-slate-700/60 flex items-center justify-center"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botón Volver -> VIEW 1 -->
+      <div class="flex justify-end">
+        <button type="button" onclick="navigateTo('view-home')"
+          class="interactive-option px-7 py-3 rounded-2xl bg-[#132554] hover:bg-[#1c3575] border border-[#e8b4b8]/45 text-white font-semibold shadow-lg">
+          ← Volver
+        </button>
+      </div>
+
+    </main>
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 4: CONSULTAS / URGENCIA (SIN ADVERTENCIA ESTÁTICA; CON MONITOR ECG ANIMADO)     -->
+  <!-- ==================================================================================== -->
+  <section id="view-consultas" class="view-section justify-center px-5 sm:px-10 py-10">
+    <div id="consultas-card-container" class="max-w-5xl w-full mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-[#e8b4b8]/35 transition-colors duration-300">
+      
+      <!-- Encabezado: "Consultas" + Ambulancia emoji -->
+      <div class="flex items-center justify-between pb-6 border-b border-slate-700/70">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#e8b4b8] font-semibold">Centro de Atención Valmont</span>
+          <h2 class="font-serif-brand text-4xl sm:text-5xl font-bold text-white mt-1">Consultas</h2>
+        </div>
+        <div class="interactive-option w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-4xl sm:text-5xl shadow-lg" onclick="selectUrgency('Muy urgente')" title="Acceso rápido urgencias">
+          🚑
+        </div>
+      </div>
+
+      <!-- Cuerpo Central -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-8">
+        
+        <div class="md:col-span-7">
+          <div class="p-6 rounded-2xl bg-[#081126]/85 border border-[#e8b4b8]/45 mb-6 shadow-inner">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+              ¿Qué tan urgente crees que te ayudemos?
+            </h3>
+            <p class="text-sm text-slate-300 mt-2">
+              Selecciona el nivel de prioridad para dirigirte inmediatamente al registro médico correspondiente.
+            </p>
+          </div>
+
+          <!-- Dos botones -> VIEW 5 (view-registro), reaccionan con el monitor ECG al hacer hover -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button type="button"
+              onmouseenter="setEcgMode('urgent')"
+              onmouseleave="setEcgMode('normal')"
+              onclick="selectUrgency('Muy urgente')"
+              class="interactive-option flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-lg shadow-lg shadow-rose-600/30 border border-rose-300/45 flex items-center justify-center gap-2.5">
+              <span>🚨</span> Muy urgente
+            </button>
+
+            <button type="button"
+              onmouseenter="setEcgMode('calm')"
+              onmouseleave="setEcgMode('normal')"
+              onclick="selectUrgency('Consulta médica')"
+              class="interactive-option flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold text-lg shadow-lg shadow-sky-600/30 border border-sky-300/45 flex items-center justify-center gap-2.5">
+              <span>🩺</span> Consulta médica
+            </button>
+          </div>
+        </div>
+
+        <!-- Zona Derecha: Monitor/Radar Interactivo de Pulso Cardíaco ECG -->
+        <div class="md:col-span-5 flex flex-col items-center justify-between gap-6">
+          
+          <div id="ecg-monitor-box" class="interactive-option relative w-full h-48 rounded-3xl bg-[#070f24]/95 border border-sky-400/40 overflow-hidden flex items-center justify-center shadow-2xl">
+            <!-- Ondas concéntricas de radar -->
+            <div class="absolute w-44 h-44 rounded-full border border-sky-400/20 animate-ping" style="animation-duration: 3s;"></div>
+            <div class="absolute w-32 h-32 rounded-full border border-[#e8b4b8]/30 animate-pulse"></div>
+            <div class="absolute w-20 h-20 rounded-full border border-sky-300/25"></div>
+
+            <!-- Orbe corazón pulsante central -->
+            <div class="heart-pulse-orb relative z-10 w-16 h-16 rounded-full bg-gradient-to-br from-[#e8b4b8]/25 to-sky-400/20 border border-[#e8b4b8]/60 flex items-center justify-center shadow-lg">
+              <svg class="w-9 h-9 heart-logo-glow" viewBox="0 0 64 64" fill="none">
+                <path d="M32 53C32 53 10 39.2 10 22.8C10 15.6 15.6 10.5 22.2 10.5C26.5 10.5 30.2 12.8 32 16.2C33.8 12.8 37.5 10.5 41.8 10.5C48.4 10.5 54 15.6 54 22.8C54 39.2 32 53 32 53Z" stroke="#e8b4b8" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Trazo luminoso ECG continuo -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 160" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ecgGrad" x1="0" y1="80" x2="360" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
+                  <stop offset="50%" stop-color="#e8b4b8" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                </linearGradient>
+              </defs>
+              <!-- Línea base tenue -->
+              <path d="M0 80 H115 L128 52 L142 114 L158 34 L174 104 L188 80 H360" stroke="rgba(56, 189, 248, 0.16)" stroke-width="2"/>
+              <!-- Línea animada brillante -->
+              <path class="ecg-line-path" d="M0 80 H115 L128 52 L142 114 L158 34 L174 104 L188 80 H360" stroke="url(#ecgGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <button type="button" onclick="navigateTo('view-home')"
+            class="interactive-option w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-500/60 text-white font-semibold text-base shadow-md">
+            ← Volver
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 5A: REGISTRO DE USUARIO (view-registro)                                         -->
+  <!-- ==================================================================================== -->
+  <section id="view-registro" class="view-section justify-center px-5 sm:px-10 py-10">
+    <div class="max-w-4xl w-full mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-sky-400/35">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-700/70">
+        <div>
+          <span id="urgency-badge-display" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-2">
+            🩺 Prioridad: Consulta médica
+          </span>
+          <h2 class="font-serif-brand text-3xl sm:text-4xl font-bold text-white">Registro de Usuario</h2>
+        </div>
+
+        <div class="flex items-center gap-3 bg-[#091229]/90 px-4 py-2.5 rounded-2xl border border-[#e8b4b8]/35">
+          <span class="font-serif-brand text-lg font-bold text-white">CLINIQUE <span class="text-[#e8b4b8]">VALMONT</span></span>
+          <svg class="w-7 h-7 heart-logo-glow" viewBox="0 0 64 64" fill="none">
+            <path d="M32 53C32 53 10 39.2 10 22.8C10 15.6 15.6 10.5 22.2 10.5C26.5 10.5 30.2 12.8 32 16.2C33.8 12.8 37.5 10.5 41.8 10.5C48.4 10.5 54 15.6 54 22.8C54 39.2 32 53 32 53Z" stroke="#e8b4b8" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <form id="patient-form" onsubmit="event.preventDefault(); processPatientConsultation();" class="mt-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nombre completo del paciente</label>
+            <input id="inp-nombre" type="text" placeholder="Ej: Camila Mendoza"
+              class="w-full rounded-xl bg-[#070d1f]/90 border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/25 text-white px-4 py-3 text-sm outline-none transition"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Edad / Documento de identidad</label>
+            <input id="inp-edad" type="text" placeholder="Ej: 29 años · CC 1053849201"
+              class="w-full rounded-xl bg-[#070d1f]/90 border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/25 text-white px-4 py-3 text-sm outline-none transition"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Lugar donde vive (Ciudad / Dirección)</label>
+            <input id="inp-lugar" type="text" placeholder="Ej: Manizales, Barrio Palermo Cra 23"
+              class="w-full rounded-xl bg-[#070d1f]/90 border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/25 text-white px-4 py-3 text-sm outline-none transition"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Teléfono de contacto</label>
+            <input id="inp-telefono" type="tel" placeholder="Ej: +57 312 456 7890"
+              class="w-full rounded-xl bg-[#070d1f]/90 border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/25 text-white px-4 py-3 text-sm outline-none transition"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Motivo de consulta o síntomas principales</label>
+          <textarea id="inp-motivo" rows="3" placeholder="Describe brevemente qué tratamiento o atención médica necesitas..."
+            class="w-full rounded-xl bg-[#070d1f]/90 border border-slate-600 focus:border-[#e8b4b8] focus:ring-2 focus:ring-[#e8b4b8]/25 text-white px-4 py-3 text-sm outline-none transition"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-700/70">
+          <button type="button" onclick="navigateTo('view-home')"
+            class="interactive-option w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold">
+            ← Volver
+          </button>
+
+          <button type="submit"
+            class="interactive-option w-full sm:w-auto px-9 py-3.5 rounded-2xl bg-gradient-to-r from-[#e8b4b8] to-rose-500 text-[#091229] font-extrabold tracking-wide shadow-lg shadow-rose-500/25 border border-white/40">
+            Consúltame →
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- VIEW 5B: RECOPILACIÓN DE INFORMACIÓN Y ASIGNACIÓN DE CITA (view-loading)             -->
+  <!-- ==================================================================================== -->
+  <section id="view-loading" class="view-section justify-center px-5 sm:px-10 py-10">
+    
+    <!-- Estado 1: Ambulancia recorriendo caminito con luces -->
+    <div id="loading-process-box" class="max-w-2xl w-full mx-auto glass-card rounded-3xl p-8 sm:p-12 text-center border border-sky-400/45">
+      <div class="relative w-full h-32 rounded-2xl bg-[#070d1f] border border-slate-700/80 overflow-hidden flex items-center justify-center mb-6">
+        <div class="absolute bottom-5 inset-x-0 h-2 bg-slate-700"></div>
+        <div class="absolute bottom-5 inset-x-0 h-0.5 border-b-2 border-dashed border-sky-300/65"></div>
+        
+        <div class="loading-ambulance-drive relative z-10">
+          <svg width="130" height="60" viewBox="0 0 118 54" fill="none">
+            <rect class="siren-fast" x="46" y="3" width="16" height="7" rx="3.5" fill="#ef4444"/>
+            <path d="M10 14C10 11.7909 11.7909 10 14 10H72L92 22H100C102.209 22 104 23.7909 104 26V40C104 42.2091 102.209 44 100 44H14C11.7909 44 10 42.2091 10 40V14Z" fill="#f8fafc"/>
+            <rect x="10" y="29" width="94" height="5" fill="#ef4444"/>
+            <rect x="34" y="15" width="4" height="12" rx="1" fill="#ef4444"/>
+            <rect x="30" y="19" width="12" height="4" rx="1" fill="#ef4444"/>
+            <path d="M72 13H70V22H89L72 13Z" fill="#0f172a"/>
+            <circle cx="28" cy="44" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="84" cy="44" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+        Recopilando información. Por favor no reiniciar la página.
+      </h3>
+      <p class="text-sm text-sky-300/90 animate-pulse">
+        Analizando tus peticiones médicas y asignando cita en Clinique Valmont...
+      </p>
+    </div>
+
+    <!-- Estado 2: Cita Médica Asignada + Redirección a Inicio -->
+    <div id="loading-success-box" class="hidden max-w-2xl w-full mx-auto glass-card rounded-3xl p-8 sm:p-10 border border-emerald-400/45">
+      <div class="flex items-center gap-3 text-emerald-300 mb-4">
+        <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl">✓</div>
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold">Solicitud Procesada con Éxito</span>
+          <h3 class="font-serif-brand text-2xl sm:text-3xl font-bold text-white">Cita Médica Asignada</h3>
+        </div>
+      </div>
+
+      <div id="appointment-summary" class="p-5 rounded-2xl bg-[#081126]/90 border border-slate-700 space-y-2.5 text-sm text-slate-200 mb-6"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span id="redirect-countdown" class="text-xs text-slate-400">
+          Redirigiendo a la zona de inicio en 6 segundos...
+        </span>
+        <button type="button" onclick="finishAndGoHome()"
+          class="interactive-option px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04091a] font-bold text-sm">
+          Ir al Inicio ahora
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================================================== -->
+  <!-- JAVASCRIPT DE NAVEGACIÓN, ORBES, BUSCADOR, ROLES Y PROCESAMIENTO DE CITAS            -->
+  <!-- ==================================================================================== -->
+  <script>
+    /* -------------------- 1. FONDO DE ORBES (8 pequeños + 4 gigantes sutiles) -------------------- */
+    (function initOrbs() {
+      const canvas = document.getElementById('orb-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const giantOrbs = [
+        { x: 0.2, y: 0.3, r: 310, vx: 0.00003, vy: 0.00002, color: 'rgba(56, 189, 248, 0.04)' },
+        { x: 0.8, y: 0.7, r: 360, vx: -0.000025, vy: -0.00003, color: 'rgba(232, 180, 184, 0.038)' },
+        { x: 0.5, y: 0.15, r: 280, vx: 0.00002, vy: 0.000025, color: 'rgba(129, 140, 248, 0.038)' },
+        { x: 0.35, y: 0.82, r: 320, vx: 0.000022, vy: -0.00002, color: 'rgba(52, 211, 153, 0.032)' }
+      ];
+
+      const colors = [
+        'rgba(56, 189, 248, 0.62)',
+        'rgba(232, 180, 184, 0.62)',
+        'rgba(167, 139, 250, 0.55)',
+        'rgba(52, 211, 153, 0.5)',
+        'rgba(251, 191, 36, 0.46)',
+        'rgba(244, 114, 182, 0.52)',
+        'rgba(96, 165, 250, 0.55)',
+        'rgba(45, 212, 191, 0.5)'
+      ];
+
+      const smallOrbs = Array.from({ length: 8 }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 4.5 + 3,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        pulse: Math.random() * Math.PI * 2,
+        color: colors[idx % colors.length]
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        giantOrbs.forEach(g => {
+          g.x += g.vx;
+          g.y += g.vy;
+          if (g.x < 0.1 || g.x > 0.9) g.vx *= -1;
+          if (g.y < 0.1 || g.y > 0.9) g.vy *= -1;
+
+          const gx = g.x * width;
+          const gy = g.y * height;
+          const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, g.r);
+          grad.addColorStop(0, g.color);
+          grad.addColorStop(1, 'rgba(4, 9, 26, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        smallOrbs.forEach(o => {
+          o.x += o.vx;
+          o.y += o.vy;
+          o.pulse += 0.025;
+          if (o.x < 0) o.x = width;
+          if (o.x > width) o.x = 0;
+          if (o.y < 0) o.y = height;
+          if (o.y > height) o.y = 0;
+
+          const radius = o.r + Math.sin(o.pulse) * 0.85;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, Math.max(1.5, radius), 0, Math.PI * 2);
+          ctx.fillStyle = o.color;
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = o.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+
+    /* -------------------- 2. CONTROL CENTRAL DE NAVEGACIÓN -------------------- */
+    let redirectTimer = null;
+    let loadingTimeout = null;
+
+    function navigateTo(viewId) {
+      if (redirectTimer) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+      }
+      if (loadingTimeout) {
+        clearTimeout(loadingTimeout);
+        loadingTimeout = null;
+      }
+
+      const sections = document.querySelectorAll('.view-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Cambiar dinámicamente el fondo global al entrar/salir del apartado de Búsquedas
+      if (viewId === 'view-menu') {
+        document.body.classList.add('search-mode');
+        const input = document.getElementById('search-input');
+        if (input) input.value = '';
+        executeSearch();
+      } else {
+        document.body.classList.remove('search-mode');
+      }
+
+      if (viewId === 'view-consultorio') {
+        cancelRoleSelection();
+      }
+    }
+
+
+    /* -------------------- 3. VIEW 2: BUSCADOR REORGANIZADO -------------------- */
+    const clinicCatalog = [
+      { title: 'Rejuvenecimiento Láser CO2', area: 'Dermatología Láser', desc: 'Renovación celular profunda, atenuación de cicatrices y textura luminosa.', target: 'view-consultorio' },
+      { title: 'Armonización Facial Valmont', area: 'Medicina Estética', desc: 'Bioestimulación de colágeno y ácido hialurónico con resultados naturales.', target: 'view-consultorio' },
+      { title: 'Cirugía Plástica Reconstructiva', area: 'Cirugía Plástica', desc: 'Valoración estética y reconstructiva con simulación 3D previa.', target: 'view-consultorio' },
+      { title: 'Unidad de Urgencias Médicas 24/7', area: 'Atención Inmediata', desc: 'Respuesta médica rápida con unidad móvil equipada y especialistas de guardia.', target: 'view-consultas' },
+      { title: 'Nutrición Celular & Sueroterapia', area: 'Nutrición Clínica', desc: 'Sueroterapia antioxidante y planes personalizados de salud integral.', target: 'view-consultorio' },
+      { title: 'Depilación Láser Diodo Triple Onda', area: 'Tecnología Láser', desc: 'Tratamiento indoloro apto para todo tipo de piel con sistema de enfriamiento.', target: 'view-consultas' }
+    ];
+
+    function quickSearch(term) {
+      const input = document.getElementById('search-input');
+      if (input) input.value = term;
+      executeSearch();
+    }
+
+    function executeSearch() {
+      const input = document.getElementById('search-input');
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-results-list');
+      const count = document.getElementById('search-count');
+      if (!panel || !list || !count) return;
+
+      const query = input ? input.value.trim().toLowerCase() : '';
+
+      // Ocultar el ayudador de búsqueda si el campo está completamente vacío
+      if (!query) {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        list.innerHTML = '';
+        return;
+      }
+
+      // Mostrar el panel únicamente cuando el usuario ha escrito algo
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+
+      const filtered = clinicCatalog.filter(item =>
+        item.title.toLowerCase().includes(query) ||
+        item.area.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query)
+      );
+
+      count.textContent = `${filtered.length} resultado(s) encontrado(s)`;
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-400 text-sm">No encontramos coincidencias exactas para "${query}". Intenta con "Láser", "Dermatología", "Cirugía" o "Urgencias".</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.onclick = () => navigateTo(item.target);
+        card.className = 'interactive-option p-4 rounded-2xl bg-[#0d1938]/95 border border-sky-400/30 flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="pointer-events-none">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#e8b4b8]">${item.area}</span>
+            <h4 class="text-sm sm:text-base font-bold text-white mt-0.5">${item.title}</h4>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+          <span class="mt-3 text-xs font-bold text-sky-300 pointer-events-none">
+            Ir al apartado →
+          </span>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+
+    /* -------------------- 4. VIEW 3: ROLES DEL CONSULTORIO (3 GRUPOS) -------------------- */
+    const roleGroups = [
+      [
+        {
+          id: 'estetica',
+          name: 'Medicina Estética',
+          specialist: 'Dra. Sofía Montoya · Medicina Estética',
+          desc: 'Procedimientos mínimamente invasivos enfocados en equilibrar las proporciones faciales, bioestimulación de colágeno y rejuvenecimiento armónico.',
+          visualTitle: 'Suite de Medicina Estética Valmont',
+          accent: '#e8b4b8'
+        },
+        {
+          id: 'laser',
+          name: 'Dermatología Láser',
+          specialist: 'Dr. Julián Restrepo · Especialista Láser',
+          desc: 'Plataformas láser de última generación para renovación celular fraccionada, control de manchas, remoción vascular y salud cutánea.',
+          visualTitle: 'Unidad de Dermatología Láser Avanzada',
+          accent: '#38bdf8'
+        },
+        {
+          id: 'cirugia',
+          name: 'Cirugía Plástica',
+          specialist: 'Dr. Mateo Salazar · Cirujano Plástico',
+          desc: 'Valoración quirúrgica estética y reconstructiva con simulación 3D previa y protocolos de seguridad hospitalaria certificada.',
+          visualTitle: 'Consultorio de Valoración Quirúrgica',
+          accent: '#a78bfa'
+        },
+        {
+          id: 'nutricion',
+          name: 'Nutrición Clínica',
+          specialist: 'Dra. Paula Giraldo · Nutrición & Longevidad',
+          desc: 'Sueroterapia intravenosa personalizada, equilibrio metabólico y planes nutricionales orientados al bienestar celular integral.',
+          visualTitle: 'Lounge de Nutrición Clínica y Sueroterapia',
+          accent: '#34d399'
+        }
+      ],
+      [
+        {
+          id: 'tricologia',
+          name: 'Tricología y Salud Capilar',
+          specialist: 'Dra. Elena Ríos · Tricóloga Clínica',
+          desc: 'Terapias de fortalecimiento folicular, mesoterapia capilar y fototerapia LED para detener la caída y estimular el crecimiento.',
+          visualTitle: 'Laboratorio Capilar y Fototerapia',
+          accent: '#e8b4b8'
+        },
+        {
+          id: 'corporal',
+          name: 'Remodelación Corporal',
+          specialist: 'Equipo de Fisioterapia Dermatofuncional',
+          desc: 'Tecnología de radiofrecuencia multipolar y ultrasonido focalizado para tonificación profunda y drenaje linfático.',
+          visualTitle: 'Cabina de Remodelación Corporal',
+          accent: '#38bdf8'
+        },
+        {
+          id: 'enfermeria',
+          name: 'Enfermería Especializada',
+          specialist: 'Coord. Laura Gómez · Enfermería Jefe',
+          desc: 'Preparación pre-clínica, curaciones avanzadas, toma de muestras y acompañamiento humanizado durante toda tu estadía.',
+          visualTitle: 'Estación Central de Enfermería Clínica',
+          accent: '#34d399'
+        },
+        {
+          id: 'urgencias',
+          name: 'Atención Prioritaria 24/7',
+          specialist: 'Equipo Médico de Guardia Valmont',
+          desc: 'Monitoreo post-procedimiento, manejo inmediato de reacciones cutáneas y soporte médico continuo con unidad móvil.',
+          visualTitle: 'Sala de Monitoreo y Recuperación Clínica',
+          accent: '#fbbf24'
+        }
+      ],
+      [
+        {
+          id: 'farmacia',
+          name: 'Dermocosmética Magistral',
+          specialist: 'Q.F. Andrés Mejía · Farmacia Clínica',
+          desc: 'Desarrollo de fórmulas dermatológicas magistrales adaptadas al biotipo exacto de cada paciente.',
+          visualTitle: 'Laboratorio Dermocosmético Valmont',
+          accent: '#e8b4b8'
+        },
+        {
+          id: 'diagnostico',
+          name: 'Escáner Facial 3D',
+          specialist: 'Unidad de Diagnóstico Preventivo',
+          desc: 'Análisis multiespectral profundo de dermis y epidermis para medir hidratación, elasticidad y daño solar oculto.',
+          visualTitle: 'Cabina de Escáner Multiespectral',
+          accent: '#38bdf8'
+        },
+        {
+          id: 'telemedicina',
+          name: 'Telemedicina VIP',
+          specialist: 'Plataforma Digital Clinique Valmont',
+          desc: 'Consultas virtuales de control, revisión de evolución fotográfica y asistencia directa con tu médico tratante.',
+          visualTitle: 'Centro de Teleconsulta Médica',
+          accent: '#a78bfa'
+        },
+        {
+          id: 'antiaging',
+          name: 'Medicina Regenerativa',
+          specialist: 'Dra. Valérie Laurent · Directora Médica',
+          desc: 'Protocolos celulares avanzados para revitalización profunda, luminosidad cutánea y prevención del envejecimiento.',
+          visualTitle: 'Suite de Medicina Regenerativa',
+          accent: '#34d399'
+        }
+      ]
+    ];
+
+    let currentGroupIndex = 0;
+    let selectedRole = null;
+
+    function renderRoleVisuals(role) {
+      const titleEl = document.getElementById('role-visual-title');
+      const img1 = document.getElementById('role-img-1');
+      const img2 = document.getElementById('role-img-2');
+      if (!titleEl || !img1 || !img2) return;
+
+      const accent = role ? role.accent : '#e8b4b8';
+      const label = role ? role.name : 'Clinique Valmont · Instalaciones';
+      titleEl.textContent = role ? role.visualTitle : 'Vista Previa de Instalaciones';
+
+      img1.innerHTML = `
+        <svg class="w-full h-full" viewBox="0 0 500 200" fill="none">
+          <rect width="500" height="200" fill="#0d1938"/>
+          <circle cx="420" cy="40" r="90" fill="${accent}" fill-opacity="0.15"/>
+          <rect x="35" y="30" width="190" height="140" rx="16" fill="#13244f" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
+          <path d="M130 115C130 115 104 99 104 80C104 71 111 65 118 65C123 65 128 68 130 72C132 68 137 65 142 65C149 65 156 71 156 80C156 99 130 115 130 115Z" stroke="${accent}" stroke-width="2.5"/>
+          <text x="130" y="142" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">CLINIQUE VALMONT</text>
+          <rect x="250" y="45" width="215" height="26" rx="8" fill="#1b3168"/>
+          <text x="262" y="62" fill="${accent}" font-size="11.5" font-weight="bold">${label}</text>
+          <rect x="250" y="84" width="185" height="10" rx="5" fill="#334155"/>
+          <rect x="250" y="104" width="150" height="10" rx="5" fill="#334155"/>
+          <rect x="250" y="130" width="145" height="32" rx="10" fill="${accent}" fill-opacity="0.22" stroke="${accent}"/>
+          <text x="322" y="150" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Equipamiento Certificado</text>
+        </svg>
+      `;
+
+      img2.innerHTML = `
+        <svg class="w-full h-full" viewBox="0 0 500 200" fill="none">
+          <rect width="500" height="200" fill="#0a132b"/>
+          <path d="M40 150 Q140 60 250 120 T460 70" stroke="${accent}" stroke-width="3" fill="none"/>
+          <circle cx="145" cy="96" r="6" fill="${accent}"/>
+          <circle cx="250" cy="120" r="6" fill="#38bdf8"/>
+          <circle cx="365" cy="92" r="6" fill="${accent}"/>
+          <rect x="40" y="25" width="185" height="30" rx="8" fill="#13244f" stroke="#334155"/>
+          <text x="54" y="44" fill="#cbd5e1" font-size="11">Protocolo Clínico Activo</text>
+          <text x="40" y="180" fill="#94a3b8" font-size="11">Tecnología Médica · Atención Personalizada Valmont</text>
+        </svg>
+      `;
+    }
+
+    function renderRolesList() {
+      const container = document.getElementById('roles-container');
+      const detailBox = document.getElementById('role-detail-box');
+      const arrowWrapper = document.getElementById('cycle-arrow-wrapper');
+      const indicator = document.getElementById('cycle-indicator');
+      const subtitle = document.getElementById('roles-subtitle');
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (selectedRole) {
+        subtitle.textContent = 'Departamento seleccionado:';
+        arrowWrapper.classList.add('hidden');
+        detailBox.classList.remove('hidden');
+
+        document.getElementById('role-specialist-badge').textContent = selectedRole.specialist;
+        document.getElementById('role-description-text').textContent = selectedRole.desc;
+
+        const activeCard = document.createElement('div');
+        activeCard.className = 'p-4 rounded-2xl bg-gradient-to-r from-[#1a316b] to-[#26438c] border-2 border-[#e8b4b8] text-white font-bold flex items-center justify-between shadow-lg';
+        activeCard.innerHTML = `
+          <span class="text-base sm:text-lg">${selectedRole.name}</span>
+          <span class="text-xs px-3 py-1 rounded-full bg-[#e8b4b8] text-[#091229] font-extrabold">Activo</span>
+        `;
+        container.appendChild(activeCard);
+        renderRoleVisuals(selectedRole);
+      } else {
+        subtitle.textContent = 'Selecciona un departamento médico:';
+        arrowWrapper.classList.remove('hidden');
+        detailBox.classList.add('hidden');
+        indicator.textContent = `Grupo ${currentGroupIndex + 1} de 3`;
+
+        const currentRoles = roleGroups[currentGroupIndex];
+        currentRoles.forEach(role => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => {
+            selectedRole = role;
+            renderRolesList();
+          };
+          btn.className = 'interactive-option w-full text-left p-4 rounded-2xl bg-[#0b1736]/90 hover:bg-[#152859] border border-slate-700 text-white font-semibold flex items-center justify-between';
+          btn.innerHTML = `
+            <span class="text-sm sm:text-base pointer-events-none">${role.name}</span>
+            <span class="text-sky-300 text-sm pointer-events-none">Ver rol →</span>
+          `;
+          container.appendChild(btn);
+        });
+        renderRoleVisuals(null);
+      }
+    }
+
+    function cancelRoleSelection() {
+      selectedRole = null;
+      renderRolesList();
+    }
+
+    let arrowRotation = 0;
+    function cycleRolesGroup() {
+      arrowRotation += 180;
+      const icon = document.getElementById('cycle-arrow-icon');
+      if (icon) icon.style.transform = `rotate(${arrowRotation}deg)`;
+      currentGroupIndex = (currentGroupIndex + 1) % roleGroups.length;
+      selectedRole = null;
+      renderRolesList();
+    }
+
+
+    /* -------------------- 5. VIEW 4: MONITOR ECG INTERACTIVO Y URGENCIA -------------------- */
+    function setEcgMode(mode) {
+      const monitor = document.getElementById('ecg-monitor-box');
+      if (!monitor) return;
+      if (mode === 'urgent') {
+        monitor.classList.add('ecg-urgent');
+        monitor.style.borderColor = 'rgba(244, 63, 94, 0.8)';
+      } else if (mode === 'calm') {
+        monitor.classList.remove('ecg-urgent');
+        monitor.style.borderColor = 'rgba(56, 189, 248, 0.75)';
+      } else {
+        monitor.classList.remove('ecg-urgent');
+        monitor.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+      }
+    }
+
+    let selectedUrgencyLevel = 'Consulta médica';
+
+    function selectUrgency(level) {
+      selectedUrgencyLevel = level;
+      const badge = document.getElementById('urgency-badge-display');
+      if (badge) {
+        if (level === 'Muy urgente') {
+          badge.textContent = '🚨 Prioridad: MUY URGENTE (Atención Inmediata)';
+          badge.className = 'inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/25 text-rose-300 border border-rose-400/50 mb-2';
+        } else {
+          badge.textContent = '🩺 Prioridad: Consulta médica';
+          badge.className = 'inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-2';
+        }
+      }
+      navigateTo('view-registro');
+    }
+
+
+    /* -------------------- 6. VIEW 5: REGISTRO Y RECOPILACIÓN DE CITA -------------------- */
+    function processPatientConsultation() {
+      const nombre = document.getElementById('inp-nombre').value.trim() || 'Paciente Valmont';
+      const edad = document.getElementById('inp-edad').value.trim() || 'Adulto · Registro Express';
+      const lugar = document.getElementById('inp-lugar').value.trim() || 'Manizales, Caldas';
+      const telefono = document.getElementById('inp-telefono').value.trim() || '+57 300 000 0000';
+      const motivo = document.getElementById('inp-motivo').value.trim() || 'Valoración clínica y diagnóstico general';
+
+      navigateTo('view-loading');
+      document.getElementById('loading-process-box').classList.remove('hidden');
+      document.getElementById('loading-success-box').classList.add('hidden');
+
+      loadingTimeout = setTimeout(() => {
+        document.getElementById('loading-process-box').classList.add('hidden');
+        document.getElementById('loading-success-box').classList.remove('hidden');
+
+        const isUrgent = selectedUrgencyLevel === 'Muy urgente';
+        const assignedDoctor = isUrgent
+          ? 'Dr. Julián Restrepo (Unidad de Atención Prioritaria)'
+          : 'Dra. Valérie Laurent (Dermatología & Medicina Estética)';
+        const assignedTime = isUrgent
+          ? 'Hoy mismo · En los próximos 20 minutos (Consultorio 101)'
+          : 'Mañana · 10:30 AM (Suite Valmont Piso 4)';
+
+        document.getElementById('appointment-summary').innerHTML = `
+          <p><strong class="text-[#e8b4b8]">Paciente:</strong> ${nombre} (${edad})</p>
+          <p><strong class="text-[#e8b4b8]">Lugar donde vive:</strong> ${lugar} · Tel: ${telefono}</p>
+          <p><strong class="text-[#e8b4b8]">Nivel de prioridad:</strong> ${selectedUrgencyLevel}</p>
+          <p><strong class="text-[#e8b4b8]">Motivo analizado:</strong> "${motivo}"</p>
+          <div class="pt-2 mt-2 border-t border-slate-700/80">
+            <p class="text-emerald-300 font-semibold">Especialista asignado: ${assignedDoctor}</p>
+            <p class="text-sky-300 font-semibold">Cita médica confirmada: ${assignedTime}</p>
+          </div>
+        `;
+
+        let seconds = 6;
+        const countdownEl = document.getElementById('redirect-countdown');
+        countdownEl.textContent = `Redirigiendo a la zona de inicio en ${seconds} segundos...`;
+
+        redirectTimer = setInterval(() => {
+          seconds--;
+          if (seconds <= 0) {
+            finishAndGoHome();
+          } else {
+            countdownEl.textContent = `Redirigiendo a la zona de inicio en ${seconds} segundos...`;
+          }
+        }, 1000);
+      }, 3200);
+    }
+
+    function finishAndGoHome() {
+      if (redirectTimer) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+      }
+      if (loadingTimeout) {
+        clearTimeout(loadingTimeout);
+        loadingTimeout = null;
+      }
+      const form = document.getElementById('patient-form');
+      if (form) form.reset();
+      navigateTo('view-home');
+    }
+
+    // Inicialización al cargar
+    renderRolesList();
+    executeSearch();
+  </script>
+</body>
+</html>

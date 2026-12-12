@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinique Valmont · Clínica Médica en Manizales</title>
+  <meta name="description" content="Atención médica especializada, diagnóstico clínico y urgencias 24/7 en Manizales, Caldas. Agenda tu consulta médica en Clinique Valmont." />
+
+  <!-- Vista previa al compartir el enlace en WhatsApp / Redes Sociales (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Clinique Valmont · Clínica Médica en Manizales" />
+  <meta property="og:description" content="Atención médica especializada, diagnóstico clínico y urgencias 24/7 en El Cable, Manizales. Agenda tu consulta médica." />
+  <meta property="og:url" content="https://hospitall-tau.vercel.app/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-deep: #050c1a;
+      --header-blue: #0e2447;
+      --panel-blue: #0a1832;
+      --border-subtle: rgba(148, 185, 255, 0.16);
+      --gold-accent: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-brand {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Fondo azul oscuro animado con orbes grandes imperceptibles y orbes pequeños de colores lentos */
+    #orb-canvas-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #091833 0%, #050c1a 70%, #030711 100%);
+    }
+
+    .orb-giant {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.08;
+      animation: giantDrift 48s ease-in-out infinite alternate;
+    }
+
+    .orb-small {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(2px);
+      opacity: 0.42;
+      animation: smallFloat linear infinite;
+    }
+
+    @keyframes giantDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(28px, -18px) scale(1.04); }
+      100% { transform: translate(-22px, 24px) scale(0.98); }
+    }
+
+    @keyframes smallFloat {
+      0% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.2;
+      }
+      50% {
+        transform: translateY(-45px) translateX(22px);
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-90px) translateX(-16px);
+        opacity: 0.18;
+      }
+    }
+
+    /* Subdivisión superior: azul más claro, completamente estática (sin animación) */
+    .top-static-bar {
+      background-color: var(--header-blue);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    /* Botones: al pasar el cursor se agrandan ligeramente y vuelven a su tamaño normal */
+    .btn-scale {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-scale:hover {
+      transform: scale(1.06);
+    }
+    .btn-scale:active {
+      transform: scale(0.98);
+    }
+
+    /* Botones de flecha centrados verticalmente (evita conflictos de transform en hover) */
+    .media-arrow-btn {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transform: translateY(-50%) scale(1);
+    }
+    .media-arrow-btn:hover {
+      transform: translateY(-50%) scale(1.1);
+    }
+    .media-arrow-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    /* Tarjetas estructurales limpias */
+    .section-box {
+      background: rgba(10, 24, 50, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Control de vistas separadas ("se hace un nuevo inicio") */
+    .screen-view {
+      display: none;
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+    }
+    .screen-view.active {
+      display: block;
+      animation: screenFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Luces tipo baliza de ambulancia en el centro del fondo del buscador */
+    .siren-center-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6rem;
+    }
+    .siren-orb {
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      filter: blur(75px);
+      opacity: 0;
+    }
+    .siren-active .siren-red {
+      animation: pulseRed 0.9s infinite alternate;
+    }
+    .siren-active .siren-blue {
+      animation: pulseBlue 0.9s infinite alternate-reverse;
+    }
+
+    @keyframes pulseRed {
+      0% { opacity: 0.12; transform: scale(0.95); }
+      100% { opacity: 0.45; transform: scale(1.12); }
+    }
+    @keyframes pulseBlue {
+      0% { opacity: 0.12; transform: scale(0.95); }
+      100% { opacity: 0.45; transform: scale(1.12); }
+    }
+
+    /* Carretera y ambulancia en buscador (6s encendida / 3s apagada) */
+    .road-strip {
+      position: relative;
+      height: 54px;
+      background: #071226;
+      border: 1px solid rgba(148, 185, 255, 0.22);
+      overflow: hidden;
+    }
+    .road-dashes {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 200%;
+      height: 3px;
+      background: repeating-linear-gradient(to right, #94a3b8 0 28px, transparent 28px 56px);
+      transform: translateY(-50%);
+      animation: roadScroll 1.6s linear infinite;
+    }
+    @keyframes roadScroll {
+      from { transform: translate(0, -50%); }
+      to { transform: translate(-56px, -50%); }
+    }
+
+    .ambulance-runner {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: driveCycle 9s linear infinite;
+    }
+    @keyframes driveCycle {
+      0% { left: -12%; }
+      66% { left: 105%; }
+      100% { left: 105%; }
+    }
+
+    .beacon-flash {
+      animation: beaconBlink 0.45s infinite alternate;
+    }
+    @keyframes beaconBlink {
+      0% { background-color: #ef4444; box-shadow: 0 0 12px #ef4444; }
+      100% { background-color: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+    }
+
+    /* Animación de imágenes al abrir un consultorio */
+    .role-img-reveal {
+      animation: roleImgPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes roleImgPop {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Caminito de ambulancia en pantalla final de recopilación */
+    .loading-path-ambulance {
+      animation: loadingDrive 3.8s ease-in-out infinite;
+    }
+    @keyframes loadingDrive {
+      0% { left: 4%; }
+      50% { left: calc(100% - 76px); }
+      100% { left: 4%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAPA 0: Fondo azul oscuro con orbes grandes tenues y orbes pequeños de colores -->
+  <div id="orb-canvas-layer" aria-hidden="true">
+    <!-- Orbes gigantes casi imperceptibles -->
+    <div class="orb-giant bg-sky-500" style="width: 560px; height: 560px; top: -80px; left: -100px;"></div>
+    <div class="orb-giant bg-indigo-500" style="width: 620px; height: 620px; bottom: -140px; right: -120px; animation-delay: -15s;"></div>
+    <div class="orb-giant bg-amber-400" style="width: 480px; height: 480px; top: 38%; left: 42%; opacity: 0.045; animation-delay: -28s;"></div>
+    <!-- Orbes pequeños generados por JS -->
+    <div id="small-orbs-container"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 1: PORTADA / INICIO                                            -->
+  <!-- ======================================================================= -->
+  <div id="screen-home" class="screen-view active pb-14">
+
+    <!-- Subdivisión superior estática (azul más claro, sin animación) -->
+    <header class="top-static-bar w-full px-4 sm:px-8 py-3.5">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+        <!-- Izquierda: Logo de la empresa + Nombre de la empresa -->
+        <div onclick="goScreen('screen-home')" class="flex items-center gap-3.5 cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-[#071326] border border-amber-400/50 flex items-center justify-center shadow-md shrink-0">
+            <!-- Emblema oficial Clinique Valmont -->
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L52 14V30C52 43.5 43.4 54.6 32 58C20.6 54.6 12 43.5 12 30V14L32 6Z" stroke="#D4AF37" stroke-width="2.5" fill="#0B1C38"/>
+              <path d="M22 22L32 43L42 22" stroke="#F3D97E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 16V26M27 21H37" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-brand text-base sm:text-xl font-bold tracking-wider text-amber-300 block leading-tight">
+              CLINIQUE VALMONT
+            </span>
+            <span class="text-[11px] text-sky-200/80 tracking-wide hidden sm:block">
+              Institución Médica de Alta Especialidad
+            </span>
+          </div>
+        </div>
+
+        <!-- Derecha: Las 3 rayas + Botón "Pedir cita" -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <button
+            onclick="goScreen('screen-search')"
+            title="Abrir buscador médico"
+            aria-label="Abrir buscador"
+            class="btn-scale w-11 h-11 rounded-xl bg-[#081730] border border-sky-300/30 hover:border-amber-300 flex flex-col items-center justify-center gap-1.5 text-slate-100"
+          >
+            <span class="w-5 h-0.5 bg-amber-300 rounded-full"></span>
+            <span class="w-5 h-0.5 bg-amber-300 rounded-full"></span>
+            <span class="w-5 h-0.5 bg-amber-300 rounded-full"></span>
+          </button>
+
+          <button
+            onclick="goScreen('screen-urgent')"
+            class="btn-scale px-4 sm:px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md"
+          >
+            Pedir cita
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal de la portada -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 pt-7 space-y-6">
+
+      <!-- Banner dinámico cuando el usuario ya solicitó su cita -->
+      <div id="cita-confirmada-box" class="hidden section-box rounded-2xl p-4 border-emerald-400/50 bg-emerald-950/40 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-emerald-300">¡Cita médica asignada exitosamente!</p>
+            <p id="cita-confirmada-texto" class="text-xs text-slate-200 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('cita-confirmada-box').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white px-2 py-1">
+          Cerrar
+        </button>
+      </div>
+
+      <!-- BLOQUE SUPERIOR: Izquierda (Descripción + Certificados + Localización) | Derecha (1 Video + 1 Imagen) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Izquierda: Descripción de la clínica, certificados aprobados por el gobierno y localización -->
+        <div class="lg:col-span-7 section-box rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium mb-4">
+              <i class="fa-solid fa-certificate"></i> Institución Acreditada en Salud
+            </div>
+
+            <h1 class="font-brand text-2xl sm:text-3xl font-bold text-white leading-snug">
+              Excelencia Médica y Diagnóstico Especializado
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-4">
+              En <strong class="text-amber-300">Clinique Valmont</strong> brindamos atención médica integral, diagnóstico clínico de alta precisión y acompañamiento humano personalizado. Contamos con especialistas de trayectoria internacional y tecnología hospitalaria de última generación.
+            </p>
+
+            <!-- Certificados aprobados por el gobierno -->
+            <div class="mt-6 pt-5 border-t border-slate-700/70">
+              <p class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-3">
+                Certificados aprobados por el Gobierno
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-[#071226] border border-slate-700/70 flex items-start gap-2.5">
+                  <i class="fa-solid fa-shield-halved text-emerald-400 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Habilitación Ministerio de Salud</p>
+                    <p class="text-slate-400 mt-0.5">Registro REPS vigente de alta complejidad.</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#071226] border border-slate-700/70 flex items-start gap-2.5">
+                  <i class="fa-solid fa-award text-amber-400 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Certificación INVIMA & Calidad ISO</p>
+                    <p class="text-slate-400 mt-0.5">Protocolos clínicos avalados en Colombia.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Localización de donde se encuentra -->
+          <div class="mt-6 pt-4 border-t border-slate-700/70 flex items-center gap-3 text-xs sm:text-sm text-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span>
+              <strong>Localización:</strong> Sector El Cable — Av. Santander, <strong>Manizales, Caldas, Colombia</strong>.
+            </span>
+          </div>
+        </div>
+
+        <!-- Derecha: 1 Video (con flecha derecha que desaparece en video 2 y crea flecha izquierda) + 1 Imagen (flechas fijas) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+
+          <!-- Caja del Video -->
+          <div class="section-box rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                Video de la página (<span id="vid-counter">1 / 2</span>)
+              </span>
+              <span id="vid-tag" class="text-[11px] text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-full">
+                Video 1
+              </span>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden border border-slate-700/80 bg-[#040914] aspect-video">
+              <!-- Video 1 (visible al inicio con flecha a la derecha) -->
+              <video
+                id="home-video-1"
+                controls
+                playsinline
+                preload="metadata"
+                class="w-full h-full object-cover"
+              >
+                <source src="file:///C:/Users/kirri/Videos/archivos%20visual/estilos/video%201.mp4" type="video/mp4" />
+                <source src="video 1.mp4" type="video/mp4" />
+                <source src="1000153379.mp4" type="video/mp4" />
+              </video>
+
+              <!-- Video 2 (oculto al inicio; aparece al tocar la flecha derecha) -->
+              <video
+                id="home-video-2"
+                controls
+                playsinline
+                preload="metadata"
+                class="hidden w-full h-full object-cover"
+              >
+                <source src="file:///C:/Users/kirri/Videos/archivos%20visual/estilos/video%202.mp4" type="video/mp4" />
+                <source src="video 2.mp4" type="video/mp4" />
+                <source src="1000153380.mp4" type="video/mp4" />
+              </video>
+
+              <!-- Flecha Izquierda (no existe en Video 1; se crea/aparece al pasar a Video 2) -->
+              <button
+                id="btn-vid-left"
+                type="button"
+                onclick="setHomeVideo(1)"
+                aria-label="Volver al video 1"
+                class="hidden media-arrow-btn absolute left-3 top-1/2 z-20 w-11 h-11 rounded-full bg-[#0e2447]/95 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/60 shadow-xl flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-left text-base"></i>
+              </button>
+
+              <!-- Flecha Derecha (visible en Video 1; desaparece al pasar a Video 2) -->
+              <button
+                id="btn-vid-right"
+                type="button"
+                onclick="setHomeVideo(2)"
+                aria-label="Pasar al video 2"
+                class="media-arrow-btn absolute right-3 top-1/2 z-20 w-11 h-11 rounded-full bg-[#0e2447]/95 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/60 shadow-xl flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-right text-base"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Caja de la Imagen en diferente perspectiva (sin texto encima, flechas derecha e izquierda permanentes) -->
+          <div class="section-box rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                Imagen de la clínica en diferente perspectiva
+              </span>
+              <span id="img-counter" class="text-xs text-slate-300 font-medium">1 / 3</span>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden border border-slate-700/80 aspect-[16/10] bg-[#07142b]">
+              <img
+                id="clinic-perspective-img"
+                src="image_103823.png"
+                data-fallback="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=80"
+                alt="Perspectiva Clinique Valmont"
+                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }"
+                class="w-full h-full object-cover transition-opacity duration-300"
+              />
+
+              <!-- Flecha Izquierda permanente -->
+              <button
+                type="button"
+                onclick="changePerspective(-1)"
+                aria-label="Perspectiva anterior"
+                class="media-arrow-btn absolute left-3 top-1/2 z-20 w-11 h-11 rounded-full bg-[#0e2447]/95 hover:bg-sky-400 text-sky-200 hover:text-slate-950 border border-sky-400/60 shadow-xl flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-left text-base"></i>
+              </button>
+
+              <!-- Flecha Derecha permanente -->
+              <button
+                type="button"
+                onclick="changePerspective(1)"
+                aria-label="Siguiente perspectiva"
+                class="media-arrow-btn absolute right-3 top-1/2 z-20 w-11 h-11 rounded-full bg-[#0e2447]/95 hover:bg-sky-400 text-sky-200 hover:text-slate-950 border border-sky-400/60 shadow-xl flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-chevron-right text-base"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Texto descriptivo de nuestras operaciones funcionales para dar más confianza al usuario -->
+      <div class="section-box rounded-2xl p-5 sm:p-6 text-center">
+        <h2 class="text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold mb-1.5">
+          Nuestras Operaciones Funcionales
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base max-w-4xl mx-auto leading-relaxed">
+          Operamos bajo estándares clínicos verificables: historia médica digital protegida, laboratorios de diagnóstico inmediato, atención sin filas innecesarias y seguimiento continuo por parte de nuestro cuerpo médico especializado.
+        </p>
+      </div>
+
+      <!-- FILA MEDIA: Botón "Nuestros consultorios" | "Quiénes somos" (TikTok & Instagram directos) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Botón presionable "Nuestros consultorios" que lleva a otra parte de la página -->
+        <div class="lg:col-span-5 section-box rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Áreas Clínicas</span>
+            <h2 class="font-brand text-xl font-bold text-white mt-1">Atención por Especialidad</h2>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Consulta nuestros apartamentos médicos disponibles, conoce cada especialidad y visualiza sus instalaciones.
+            </p>
+          </div>
+          <button
+            onclick="goScreen('screen-consultorios')"
+            class="btn-scale mt-5 w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5"
+          >
+            <i class="fa-solid fa-stethoscope"></i>
+            Nuestros consultorios
+          </button>
+        </div>
+
+        <!-- "Quiénes somos" -> links directos a la aplicación de TikTok e Instagram -->
+        <div class="lg:col-span-7 section-box rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-sky-300 font-semibold">Canales Oficiales</span>
+            <h2 class="font-brand text-xl font-bold text-white mt-1">Quiénes somos</h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Síguenos en nuestras plataformas oficiales para conocer casos de éxito, consejos médicos y novedades de la clínica.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <!-- TikTok -->
+            <a
+              href="https://www.tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-scale rounded-xl p-4 bg-[#071226] border border-slate-700 hover:border-cyan-400 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-full bg-slate-900 border border-cyan-400/50 flex items-center justify-center text-white text-xl shrink-0">
+                <i class="fa-brands fa-tiktok"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Clinique Valmont</p>
+                <p class="text-xs text-cyan-300 mt-0.5 flex items-center gap-1">
+                  Abrir TikTok <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </p>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-scale rounded-xl p-4 bg-[#071226] border border-slate-700 hover:border-pink-400 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-xl shrink-0">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Clinique Valmont</p>
+                <p class="text-xs text-pink-300 mt-0.5 flex items-center gap-1">
+                  Abrir Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FILA INFERIOR: Descripción línea telefónica + Mapa señalando nuestras corporaciones -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Descripción importante acerca de nuestra línea telefónica -->
+        <div class="lg:col-span-6 section-box rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 text-amber-300 mb-2">
+              <i class="fa-solid fa-phone-volume"></i>
+              <span class="text-xs uppercase tracking-wider font-semibold">Línea Telefónica Directa</span>
+            </div>
+            <h2 class="font-brand text-lg font-bold text-white">Orientación Médica y Soporte 24/7</h2>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
+              Nuestra central telefónica está atendida directamente por personal asistencial capacitado para orientarte en síntomas, preparar tus exámenes previos, confirmar disponibilidad de especialistas y coordinar traslados en ambulancia en todo Manizales.
+            </p>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-[#071226] border border-amber-400/30 flex items-center justify-between">
+            <span class="text-xs text-slate-300">Conmutador Central Manizales:</span>
+            <span class="font-bold text-amber-300 text-sm sm:text-base">+57 (606) 890 4420</span>
+          </div>
+        </div>
+
+        <!-- Imagen tipo Google Maps señalando donde quedan nuestras corporaciones -->
+        <div class="lg:col-span-6 section-box rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs uppercase tracking-wider text-sky-300 font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-map-location-dot"></i> Ubicación Corporativa — Manizales
+            </span>
+            <a
+              href="https://www.google.com/maps/search/Manizales+Caldas+Colombia"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs text-amber-300 hover:underline"
+            >
+              Ver en Google Maps
+            </a>
+          </div>
+
+          <div class="relative flex-1 min-h-[190px] rounded-xl overflow-hidden border border-slate-700/80 bg-[#0b1f3a]">
+            <iframe
+              title="Ubicación Clinique Valmont Manizales"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-75.505%2C5.052%2C-75.475%2C5.068&layer=mapnik&marker=5.060%2C-75.490"
+              class="w-full h-full min-h-[190px] border-0 opacity-90"
+              loading="lazy"
+            ></iframe>
+            <div class="absolute bottom-2.5 left-2.5 bg-[#050c1a]/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-amber-400/40 text-xs text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+              <span>Sede Principal Clinique Valmont • Manizales</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 2: BUSCADOR (AL TOCAR LAS 3 RAYAS)                             -->
+  <!-- ======================================================================= -->
+  <div id="screen-search" class="screen-view min-h-screen py-8 px-4 sm:px-8">
+    <!-- Luces de ambulancia en el centro del fondo -->
+    <div id="siren-glow-wrapper" class="siren-center-glow" aria-hidden="true">
+      <div class="siren-orb siren-red bg-red-500"></div>
+      <div class="siren-orb siren-blue bg-sky-400"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto space-y-6">
+      <!-- Botón Volver -->
+      <div class="flex items-center justify-between">
+        <button
+          onclick="goScreen('screen-home')"
+          class="btn-scale px-4 py-2 rounded-xl bg-[#0e2447] border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Volver
+        </button>
+        <span class="text-xs uppercase tracking-widest text-sky-300 font-semibold">
+          Directorio & Buscador Clínico
+        </span>
+      </div>
+
+      <!-- Carretera con ambulancia (6s luces encendidas / 3s apagadas) -->
+      <div class="road-strip rounded-2xl">
+        <div class="road-dashes"></div>
+        <div class="ambulance-runner flex items-center" aria-hidden="true">
+          <div class="relative flex items-center">
+            <span id="amb-siren-dot" class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full beacon-flash"></span>
+            <svg viewBox="0 0 64 36" class="w-14 h-8 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="38" height="20" rx="4" fill="#F8FAFC"/>
+              <path d="M42 13H53L59 20V28H42V13Z" fill="#E2E8F0"/>
+              <path d="M44 15H51.5L55.5 19.5H44V15Z" fill="#0F172A"/>
+              <rect x="4" y="21" width="55" height="3" fill="#EF4444"/>
+              <path d="M21 12V19M17.5 15.5H24.5" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="16" cy="29" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+              <circle cx="49" cy="29" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz del buscador -->
+      <div class="section-box rounded-2xl p-6 sm:p-8">
+        <label for="clinic-search-input" class="block text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2.5">
+          ¿Qué servicio, especialista o información buscas?
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="clinic-search-input"
+            type="text"
+            oninput="handleSearchInput()"
+            placeholder="Escribe aquí (ej: Dr. Hasue, consultorios, urgencias, certificados, cita...)"
+            class="flex-1 px-4 py-3.5 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+          />
+          <button
+            onclick="handleSearchInput(true)"
+            class="btn-scale px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm"
+          >
+            Buscar
+          </button>
+        </div>
+
+        <!-- Panel ayudante del buscador: SE MANTIENE ESCONDIDO hasta que el usuario escriba -->
+        <div id="search-helper-box" class="hidden mt-5 p-5 rounded-xl bg-[#050c1a]/95 border border-amber-400/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+              <i class="fa-solid fa-sparkles mr-1"></i> Ayudante — Lo más parecido a tu búsqueda
+            </span>
+            <span id="search-matches-count" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="search-matches-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Pie de buscador con imagen del logo + nombre de empresa -->
+      <div class="pt-6 flex flex-col items-center justify-center text-center gap-2">
+        <div class="w-12 h-12 rounded-2xl bg-[#0e2447] border border-amber-400/40 flex items-center justify-center shadow-md">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L52 14V30C52 43.5 43.4 54.6 32 58C20.6 54.6 12 43.5 12 30V14L32 6Z" stroke="#D4AF37" stroke-width="2.5" fill="#0B1C38"/>
+            <path d="M22 22L32 43L42 22" stroke="#F3D97E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 16V26M27 21H37" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="font-brand text-base font-bold tracking-wider text-amber-300">CLINIQUE VALMONT</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 3: NUESTROS CONSULTORIOS                                       -->
+  <!-- ======================================================================= -->
+  <div id="screen-consultorios" class="screen-view min-h-screen py-8 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto section-box rounded-3xl p-6 sm:p-8 space-y-6">
+
+      <!-- Cabecera interna: texto descriptivo + logo de la empresa -->
+      <div class="flex items-center justify-between flex-wrap gap-4 pb-5 border-b border-slate-700/70">
+        <div class="max-w-2xl">
+          <span class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Nuestros Consultorios</span>
+          <h2 class="font-brand text-xl sm:text-2xl font-bold text-white mt-1">
+            Funciones Médicas y Apartamentos Especializados
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">
+            Selecciona cualquiera de los consultorios disponibles para conocer su función clínica detallada e imágenes del área.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-[#071226] px-4 py-2 rounded-xl border border-amber-400/30">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L52 14V30C52 43.5 43.4 54.6 32 58C20.6 54.6 12 43.5 12 30V14L32 6Z" stroke="#D4AF37" stroke-width="2.5" fill="#0B1C38"/>
+            <path d="M22 22L32 43L42 22" stroke="#F3D97E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-brand text-xs sm:text-sm font-bold text-amber-300">CLINIQUE VALMONT</span>
+        </div>
+      </div>
+
+      <!-- Cuerpo: Izquierda (4 apartados + flecha de rotación) | Derecha (2 imágenes referentes al rol) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Izquierda: Lista de consultorios -->
+        <div class="lg:col-span-7 space-y-3">
+          <div id="consultorios-cards-container" class="space-y-3"></div>
+
+          <!-- Descripción expandida debajo cuando se selecciona un consultorio -->
+          <div id="consultorio-detail-box" class="hidden p-5 rounded-2xl bg-[#061022] border border-emerald-400/50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Descripción del Rol Clínico</span>
+              <span id="consultorio-selected-tag" class="text-xs text-slate-400"></span>
+            </div>
+            <p id="consultorio-detail-text" class="text-sm text-slate-200 leading-relaxed"></p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button
+                onclick="resetConsultoriosSelection()"
+                class="btn-scale px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600"
+              >
+                Cancelar y ver todos
+              </button>
+              <button
+                onclick="goScreen('screen-register')"
+                class="btn-scale px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold"
+              >
+                Agendar en este consultorio
+              </button>
+            </div>
+          </div>
+
+          <!-- Botón de flecha abajo para rotar los otros roles del hospital (3 intercambios) -->
+          <div id="rotate-roles-bar" class="pt-2 flex flex-col items-center">
+            <button
+              onclick="rotateConsultoriosGroup()"
+              title="Ver otros roles médicos"
+              class="btn-scale w-11 h-11 rounded-full bg-[#0e2447] hover:bg-sky-400 text-sky-200 hover:text-slate-950 border border-sky-400/40 flex items-center justify-center shadow-md"
+            >
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <span id="roles-group-indicator" class="text-[11px] text-slate-400 mt-1.5">
+              Grupo 1 de 3 • Toca la flecha para ver más especialidades
+            </span>
+          </div>
+        </div>
+
+        <!-- Derecha: 2 imágenes referentes al rol seleccionado -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="role-img-card-1" class="rounded-2xl overflow-hidden border border-slate-700 bg-[#071226]">
+            <div class="aspect-[16/10] relative overflow-hidden">
+              <img
+                id="role-photo-1"
+                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
+                alt="Instalación médica 1"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-3 bg-[#061022]">
+              <p id="role-photo-1-caption" class="text-xs font-semibold text-amber-300">
+                Sala de Diagnóstico Clínico Avanzado
+              </p>
+            </div>
+          </div>
+
+          <div id="role-img-card-2" class="rounded-2xl overflow-hidden border border-slate-700 bg-[#071226]">
+            <div class="aspect-[16/10] relative overflow-hidden">
+              <img
+                id="role-photo-2"
+                src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80"
+                alt="Instalación médica 2"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-3 bg-[#061022]">
+              <p id="role-photo-2-caption" class="text-xs font-semibold text-sky-300">
+                Equipamiento Especializado y Atención Personalizada
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botón inferior "Volver" al inicio -->
+      <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+        <button
+          onclick="goScreen('screen-home')"
+          class="btn-scale px-6 py-2.5 rounded-xl bg-[#0e2447] hover:bg-slate-800 border border-slate-600 text-white font-semibold text-sm flex items-center gap-2"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Volver
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 4: PEDIR CITA / ¿NECESITAS ATENCIÓN URGENTE?                   -->
+  <!-- ======================================================================= -->
+  <div id="screen-urgent" class="screen-view min-h-screen py-10 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto mt-6 w-full section-box rounded-3xl p-6 sm:p-10 space-y-6 border-rose-500/30">
+
+      <!-- Encabezado con texto llamativo y emoji de ambulancia a la derecha -->
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-700/70">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-rose-400 font-bold">Atención Prioritaria</span>
+          <h2 class="font-brand text-xl sm:text-2xl font-bold text-white mt-1">Servicio de Urgencias y Citas</h2>
+        </div>
+        <div class="text-4xl sm:text-5xl select-none" role="img" aria-label="Ambulancia">🚑</div>
+      </div>
+
+      <!-- Texto llamativo y grande "¿Necesitas atención urgente?" + imagen de advertencia -->
+      <div class="p-6 rounded-2xl bg-rose-950/35 border border-rose-500/40 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="text-center sm:text-left">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            ¿Necesitas atención urgente?
+          </h3>
+          <p class="text-xs sm:text-sm text-rose-200/90 mt-2 leading-relaxed">
+            Si presentas una emergencia médica grave, solicita de inmediato nuestra unidad móvil de ambulancia.
+          </p>
+        </div>
+        <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-300 flex items-center justify-center text-3xl shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </div>
+
+      <!-- Fila inferior: Botón "Consulta médica" (izquierda) | Texto orientativo + teléfono ambulancia (derecha) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2">
+        <button
+          type="button"
+          onclick="goScreen('screen-register')"
+          class="btn-scale w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-lg flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-calendar-check"></i>
+          Consulta médica
+        </button>
+
+        <div class="p-4 rounded-2xl bg-[#071226] border border-rose-400/40 text-center sm:text-left">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Si necesitas traslado inmediato en ambulancia, comunícate a nuestra línea de emergencia 24/7:
+          </p>
+          <a href="tel:+576068909111" class="text-lg sm:text-xl font-extrabold text-rose-400 hover:text-rose-300 block mt-1">
+            <i class="fa-solid fa-phone mr-1.5"></i> (606) 890-9111
+          </a>
+        </div>
+      </div>
+
+      <!-- Botón "Volver" que lleva a la zona principal con animación al pasar el cursor -->
+      <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+        <button
+          type="button"
+          onclick="goScreen('screen-home')"
+          class="btn-scale px-6 py-2.5 rounded-xl bg-[#0e2447] hover:bg-slate-800 border border-slate-600 text-white font-semibold text-sm flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Volver
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 5: REGISTRO DE USUARIO ("CONSÚLTAME")                          -->
+  <!-- ======================================================================= -->
+  <div id="screen-register" class="screen-view min-h-screen py-10 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto mt-6 w-full section-box rounded-3xl p-6 sm:p-10 space-y-6">
+
+      <!-- Cabecera: Texto del registro de usuario (izquierda) + Nombre de la empresa y logo (derecha) -->
+      <div class="flex items-center justify-between flex-wrap gap-4 pb-5 border-b border-slate-700/70">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Consulta Médica</span>
+          <h2 class="font-brand text-xl sm:text-2xl font-bold text-white mt-1">Registro de Usuario</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Ingresa tus datos para agendar tu cita médica en Clinique Valmont.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-[#071226] px-4 py-2 rounded-xl border border-amber-400/30">
+          <span class="font-brand text-xs sm:text-sm font-bold text-amber-300">CLINIQUE VALMONT</span>
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L52 14V30C52 43.5 43.4 54.6 32 58C20.6 54.6 12 43.5 12 30V14L32 6Z" stroke="#D4AF37" stroke-width="2.5" fill="#0B1C38"/>
+            <path d="M22 22L32 43L42 22" stroke="#F3D97E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Mensaje de validación visible (sin alert) -->
+      <div id="register-error-msg" class="hidden p-3.5 rounded-xl bg-rose-950/60 border border-rose-400/50 text-rose-200 text-xs sm:text-sm">
+        Por favor completa todos los campos del registro para asignar tu cita médica.
+      </div>
+
+      <!-- Formulario con las opciones marcadas del diagrama (Nombre, Cédula, Lugar donde vive, Teléfono, Correo) -->
+      <form id="patient-register-form" onsubmit="processPatientAppointment(event)" novalidate class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="input-nombre" class="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+              Nombre y Apellido
+            </label>
+            <input
+              id="input-nombre"
+              type="text"
+              placeholder="Ej: Laura Sofía Restrepo"
+              class="w-full px-4 py-3 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-cedula" class="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+              Cédula
+            </label>
+            <input
+              id="input-cedula"
+              type="text"
+              placeholder="Ej: 1.053.784.321"
+              class="w-full px-4 py-3 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-lugar" class="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+              Lugar donde vive
+            </label>
+            <input
+              id="input-lugar"
+              type="text"
+              placeholder="Ej: Manizales, Barrio Palermo"
+              class="w-full px-4 py-3 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-telefono" class="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+              Teléfono
+            </label>
+            <input
+              id="input-telefono"
+              type="tel"
+              placeholder="Ej: 310 456 7890"
+              class="w-full px-4 py-3 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="input-correo" class="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+              Correo Electrónico
+            </label>
+            <input
+              id="input-correo"
+              type="email"
+              placeholder="usuario@correo.com"
+              class="w-full px-4 py-3 rounded-xl bg-[#050c1a] border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Botones inferiores: "Volver" (izquierda) y "Consúltame" (derecha) -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="goScreen('screen-home')"
+            class="btn-scale w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0e2447] hover:bg-slate-800 border border-slate-600 text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i> Volver
+          </button>
+
+          <button
+            type="submit"
+            class="btn-scale w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+          >
+            Consúltame <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 6: RECOPILANDO INFORMACIÓN (AMBULANCIA RECORRIENDO CAMINITO)   -->
+  <!-- ======================================================================= -->
+  <div id="screen-loading" class="screen-view min-h-screen py-12 px-4 sm:px-8">
+    <div class="max-w-xl mx-auto mt-12 w-full section-box rounded-3xl p-8 text-center space-y-6">
+
+      <!-- Caminito con ambulancia y animación de luces -->
+      <div class="relative h-20 rounded-2xl bg-[#050c1a] border border-slate-700 overflow-hidden flex items-center px-4">
+        <div class="w-full h-1 border-b-2 border-dashed border-slate-600"></div>
+        <div class="loading-path-ambulance absolute top-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-3 h-3 rounded-full beacon-flash mb-1"></span>
+          <div class="px-3 py-1.5 rounded-xl bg-white text-slate-950 shadow-lg flex items-center gap-1.5 font-bold text-xs">
+            <i class="fa-solid fa-truck-medical text-red-600 text-lg"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto descriptivo exacto -->
+      <div class="space-y-2">
+        <h3 class="font-brand text-lg sm:text-xl font-bold text-amber-300">
+          Recopilando información. Por favor no reiniciar la página.
+        </h3>
+        <p id="loading-patient-summary" class="text-xs sm:text-sm text-slate-300">
+          Estamos validando tus datos y asignando tu cita médica en Clinique Valmont...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GENERACIÓN DE ORBES PEQUEÑOS MULTICOLOR EN EL FONDO AZUL OSCURO
+    // -------------------------------------------------------------------------
+    (function initSmallOrbs() {
+      const container = document.getElementById('small-orbs-container');
+      const colors = ['#38bdf8', '#d4af37', '#34d399', '#818cf8', '#f472b6', '#60a5fa'];
+      for (let i = 0; i < 24; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'orb-small';
+        const size = 5 + (i % 4) * 3;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.backgroundColor = colors[i % colors.length];
+        orb.style.left = `${(i * 19) % 96}%`;
+        orb.style.top = `${(i * 29 + 10) % 92}%`;
+        orb.style.animationDuration = `${16 + (i % 10) * 2.5}s`;
+        orb.style.animationDelay = `-${i * 1.4}s`;
+        container.appendChild(orb);
+      }
+    })();
+
+    // -------------------------------------------------------------------------
+    // 2. CAMBIO DE PANTALLAS ("SE HACE UN NUEVO INICIO")
+    // -------------------------------------------------------------------------
+    let sirenTimer = null;
+
+    function goScreen(screenId) {
+      // Pausar videos de portada si se cambia de pantalla
+      const v1 = document.getElementById('home-video-1');
+      const v2 = document.getElementById('home-video-2');
+      if (v1) v1.pause();
+      if (v2) v2.pause();
+
+      document.querySelectorAll('.screen-view').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      const target = document.getElementById(screenId);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Si entramos al buscador, activamos ciclo de luces 6s encendidas / 3s apagadas
+      if (screenId === 'screen-search') {
+        startAmbulanceSirenCycle();
+      } else if (sirenTimer) {
+        clearInterval(sirenTimer);
+        sirenTimer = null;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. INTERCAMBIO DE VIDEOS EN EL INICIO (FLECHA DERECHA -> VIDEO 2 + FLECHA IZQUIERDA)
+    // -------------------------------------------------------------------------
+    function setHomeVideo(videoNum) {
+      const v1 = document.getElementById('home-video-1');
+      const v2 = document.getElementById('home-video-2');
+      const btnLeft = document.getElementById('btn-vid-left');
+      const btnRight = document.getElementById('btn-vid-right');
+      const counter = document.getElementById('vid-counter');
+      const tag = document.getElementById('vid-tag');
+
+      if (videoNum === 2) {
+        if (v1) {
+          v1.pause();
+          v1.classList.add('hidden');
+        }
+        if (v2) {
+          v2.classList.remove('hidden');
+        }
+        btnRight.classList.add('hidden');
+        btnLeft.classList.remove('hidden');
+        counter.textContent = '2 / 2';
+        tag.textContent = 'Video 2';
+      } else {
+        if (v2) {
+          v2.pause();
+          v2.classList.add('hidden');
+        }
+        if (v1) {
+          v1.classList.remove('hidden');
+        }
+        btnLeft.classList.add('hidden');
+        btnRight.classList.remove('hidden');
+        counter.textContent = '1 / 2';
+        tag.textContent = 'Video 1';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. INTERCAMBIO DE IMÁGENES EN PERSPECTIVA (SIN TEXTO ENCIMA, FLECHAS PERMANENTES)
+    // -------------------------------------------------------------------------
+    let currentPerspective = 0;
+    const clinicPerspectives = [
+      {
+        img: 'image_103823.png',
+        fallback: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        img: 'image_103b49.png',
+        fallback: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        img: 'image_103b84.png',
+        fallback: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    function changePerspective(step) {
+      currentPerspective = (currentPerspective + step + clinicPerspectives.length) % clinicPerspectives.length;
+      const item = clinicPerspectives[currentPerspective];
+      const imgEl = document.getElementById('clinic-perspective-img');
+      imgEl.dataset.fallback = item.fallback;
+      imgEl.src = item.img;
+      document.getElementById('img-counter').textContent = `${currentPerspective + 1} / ${clinicPerspectives.length}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. BUSCADOR (AYUDANTE OCULTO HASTA QUE EL USUARIO ESCRIBE)
+    // -------------------------------------------------------------------------
+    function startAmbulanceSirenCycle() {
+      const wrapper = document.getElementById('siren-glow-wrapper');
+      const dot = document.getElementById('amb-siren-dot');
+      if (!wrapper || !dot) return;
+
+      const turnOn = () => {
+        wrapper.classList.add('siren-active');
+        dot.classList.add('beacon-flash');
+      };
+      const turnOff = () => {
+        wrapper.classList.remove('siren-active');
+        dot.classList.remove('beacon-flash');
+      };
+
+      turnOn();
+      if (sirenTimer) clearInterval(sirenTimer);
+      // 6 segundos encendidas, 3 segundos apagadas (ciclo de 9s)
+      sirenTimer = setInterval(() => {
+        turnOff();
+        setTimeout(turnOn, 3000);
+      }, 9000);
+    }
+
+    const searchDirectory = [
+      {
+        title: 'Consultorio Especializado — Dr. Hasue',
+        desc: 'Diagnóstico clínico integral y explicación detallada al paciente.',
+        keywords: ['hasue', 'doctor', 'medico', 'consultorio', 'diagnostico', 'especialista'],
+        go: () => goScreen('screen-consultorios')
+      },
+      {
+        title: 'Nuestros Consultorios y Especialidades',
+        desc: 'Cardiología, Neurología, Medicina Interna, Pediatría y Laboratorio Clínico.',
+        keywords: ['consultorio', 'cardiologia', 'neurologia', 'pediatria', 'especialidad', 'corazon'],
+        go: () => goScreen('screen-consultorios')
+      },
+      {
+        title: 'Pedir Cita / Consulta Médica',
+        desc: 'Registra tu nombre, cédula, teléfono y correo para agendar tu consulta.',
+        keywords: ['cita', 'pedir', 'agendar', 'consulta', 'registro', 'reservar'],
+        go: () => goScreen('screen-register')
+      },
+      {
+        title: 'Atención Urgente y Ambulancia 24/7',
+        desc: 'Línea directa de emergencia (606) 890-9111 en Manizales.',
+        keywords: ['urgencia', 'urgente', 'ambulancia', 'emergencia', 'telefono', 'dolor'],
+        go: () => goScreen('screen-urgent')
+      },
+      {
+        title: 'Certificados del Gobierno y Ubicación en Manizales',
+        desc: 'Habilitación Ministerio de Salud, INVIMA y mapa corporativo en Caldas.',
+        keywords: ['certificado', 'gobierno', 'ubicacion', 'manizales', 'direccion', 'mapa'],
+        go: () => goScreen('screen-home')
+      }
+    ];
+
+    function handleSearchInput(force = false) {
+      const input = document.getElementById('clinic-search-input');
+      const helperBox = document.getElementById('search-helper-box');
+      const list = document.getElementById('search-matches-list');
+      const countEl = document.getElementById('search-matches-count');
+      const q = input.value.trim().toLowerCase();
+
+      if (!q && !force) {
+        helperBox.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      helperBox.classList.remove('hidden');
+
+      const ranked = searchDirectory
+        .map(entry => {
+          let score = q ? 0 : 1;
+          if (q) {
+            if (entry.title.toLowerCase().includes(q)) score += 6;
+            if (entry.desc.toLowerCase().includes(q)) score += 3;
+            entry.keywords.forEach(k => {
+              if (k.includes(q) || q.includes(k)) score += 4;
+            });
+          }
+          return { ...entry, score };
+        })
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      countEl.textContent = `${ranked.length} resultado(s)`;
+      list.innerHTML = '';
+
+      if (ranked.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-300">No encontramos coincidencias exactas para "${input.value}", prueba con "consultorios", "Dr. Hasue" o "cita".</p>`;
+        return;
+      }
+
+      ranked.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-[#091833] border border-slate-700 hover:border-amber-400 flex items-center justify-between gap-3 cursor-pointer';
+        card.onclick = item.go;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              ${index === 0 && q ? '<span class="text-[10px] px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Más parecido</span>' : ''}
+              <p class="text-sm font-bold text-white">${item.title}</p>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5">${item.desc}</p>
+          </div>
+          <i class="fa-solid fa-arrow-right text-amber-300 text-xs"></i>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. NUESTROS CONSULTORIOS (4 APARTAMENTOS, 3 GRUPOS ROTATIVOS, SELECCIÓN ÚNICA)
+    // -------------------------------------------------------------------------
+    const consultorioGroups = [
+      [
+        {
+          name: 'Consultorio Dr. Hasue — Medicina Especializada',
+          desc: 'Evaluación médica integral y diagnóstico clínico detallado con acompañamiento personalizado para cada paciente y su familia.',
+          img1: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Consultorio Privado Dr. Hasue',
+          img2: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Análisis Clínico y Diagnóstico Visual'
+        },
+        {
+          name: 'Cardiología y Salud Vascular',
+          desc: 'Prevención, diagnóstico y control de enfermedades cardiovasculares mediante electrocardiografía, ecocardiograma y monitoreo continuo.',
+          img1: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Unidad de Monitoreo Cardiovascular',
+          img2: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Equipos de Diagnóstico Cardíaco'
+        },
+        {
+          name: 'Diagnóstico por Imágenes y Laboratorio',
+          desc: 'Resonancia, tomografía y análisis clínicos de alta precisión con entrega digital rápida y lectura especializada.',
+          img1: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Sala de Imagenología Digital',
+          img2: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Laboratorio Clínico Certificado'
+        },
+        {
+          name: 'Medicina Interna y Chequeo Ejecutivo',
+          desc: 'Valoración médica preventiva completa diseñada para detectar factores de riesgo de forma temprana y precisa.',
+          img1: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Área de Chequeo Preventivo',
+          img2: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Atención Integral al Paciente'
+        }
+      ],
+      [
+        {
+          name: 'Neurología y Neurodiagnóstico',
+          desc: 'Estudio y tratamiento especializado de trastornos del sistema nervioso central y periférico con tecnología de punta.',
+          img1: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Unidad de Evaluación Neurológica',
+          img2: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Neuroimagen de Alta Resolución'
+        },
+        {
+          name: 'Ortopedia y Rehabilitación Física',
+          desc: 'Manejo integral de lesiones osteomusculares, columna y recuperación funcional supervisada por especialistas.',
+          img1: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Consultorio de Ortopedia',
+          img2: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Área de Terapia y Movilidad'
+        },
+        {
+          name: 'Pediatría y Cuidado Infantil',
+          desc: 'Atención cálida y especializada para niños y adolescentes con seguimiento continuo de crecimiento y vacunación.',
+          img1: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Consultorio Pediátrico',
+          img2: 'https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Atención Familiar Humanizada'
+        },
+        {
+          name: 'Dermatología Clínica y Estética Médica',
+          desc: 'Diagnóstico dermatológico avanzado y procedimientos seguros avalados por especialistas certificados.',
+          img1: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Unidad Dermatológica',
+          img2: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Tecnología de Evaluación Cutánea'
+        }
+      ],
+      [
+        {
+          name: 'Ginecología y Salud Integral de la Mujer',
+          desc: 'Control preventivo, ecografía especializada y acompañamiento médico en todas las etapas de la vida.',
+          img1: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Consultorio de Salud Femenina',
+          img2: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Salas de Atención Privada'
+        },
+        {
+          name: 'Oftalmología y Diagnóstico Visual',
+          desc: 'Evaluación ocular completa, medición de agudeza visual y detección oportuna de patologías oculares.',
+          img1: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Equipos de Diagnóstico Ocular',
+          img2: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Consulta Oftalmológica'
+        },
+        {
+          name: 'Neumología y Terapia Respiratoria',
+          desc: 'Pruebas de función pulmonar y manejo especializado de afecciones respiratorias agudas y crónicas.',
+          img1: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Unidad Respiratoria',
+          img2: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Laboratorio Funcional'
+        },
+        {
+          name: 'Endocrinología y Metabolismo',
+          desc: 'Control integral de tiroides, diabetes y trastornos metabólicos con planes médicos personalizados.',
+          img1: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80',
+          cap1: 'Consultorio de Endocrinología',
+          img2: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80',
+          cap2: 'Sede Clinique Valmont Manizales'
+        }
+      ]
+    ];
+
+    let currentGroupIdx = 0;
+    let selectedConsultorioIdx = null;
+
+    function renderConsultorios() {
+      const container = document.getElementById('consultorios-cards-container');
+      const detailBox = document.getElementById('consultorio-detail-box');
+      const rotateBar = document.getElementById('rotate-roles-bar');
+      const group = consultorioGroups[currentGroupIdx];
+
+      container.innerHTML = '';
+
+      if (selectedConsultorioIdx !== null) {
+        // Solo se muestra el rol elegido en la primera posición y se ocultan los otros
+        const item = group[selectedConsultorioIdx];
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-[#0e2447] border-2 border-amber-400 flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+            <span class="font-bold text-white text-sm sm:text-base">${item.name}</span>
+          </div>
+          <span class="text-xs text-amber-300 font-semibold">Seleccionado</span>
+        `;
+        container.appendChild(card);
+
+        detailBox.classList.remove('hidden');
+        document.getElementById('consultorio-selected-tag').textContent = `Especialidad ${currentGroupIdx + 1}.${selectedConsultorioIdx + 1}`;
+        document.getElementById('consultorio-detail-text').textContent = item.desc;
+        rotateBar.classList.add('hidden');
+
+        // Actualizar y animar las 2 imágenes referentes al rol tocado
+        updateRoleImages(item);
+      } else {
+        detailBox.classList.add('hidden');
+        rotateBar.classList.remove('hidden');
+        document.getElementById('roles-group-indicator').textContent =
+          `Grupo ${currentGroupIdx + 1} de 3 • Toca la flecha para ver más especialidades`;
+
+        group.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectConsultorio(idx);
+          btn.className = 'btn-scale w-full text-left p-4 rounded-2xl bg-[#071226] hover:bg-[#0e2447] border border-slate-700 hover:border-amber-400/60 flex items-center justify-between gap-3';
+          btn.innerHTML = `
+            <span class="font-semibold text-white text-sm sm:text-base">${item.name}</span>
+            <i class="fa-solid fa-chevron-right text-amber-300 text-xs"></i>
+          `;
+          container.appendChild(btn);
+        });
+      }
+    }
+
+    function updateRoleImages(item) {
+      const card1 = document.getElementById('role-img-card-1');
+      const card2 = document.getElementById('role-img-card-2');
+      document.getElementById('role-photo-1').src = item.img1;
+      document.getElementById('role-photo-1-caption').textContent = item.cap1;
+      document.getElementById('role-photo-2').src = item.img2;
+      document.getElementById('role-photo-2-caption').textContent = item.cap2;
+
+      card1.classList.remove('role-img-reveal');
+      card2.classList.remove('role-img-reveal');
+      void card1.offsetWidth;
+      card1.classList.add('role-img-reveal');
+      card2.classList.add('role-img-reveal');
+    }
+
+    function selectConsultorio(idx) {
+      selectedConsultorioIdx = idx;
+      renderConsultorios();
+    }
+
+    function resetConsultoriosSelection() {
+      selectedConsultorioIdx = null;
+      renderConsultorios();
+    }
+
+    function rotateConsultoriosGroup() {
+      selectedConsultorioIdx = null;
+      currentGroupIdx = (currentGroupIdx + 1) % consultorioGroups.length;
+      renderConsultorios();
+    }
+
+    // Inicializar lista de consultorios al cargar
+    renderConsultorios();
+
+    // -------------------------------------------------------------------------
+    // 7. PROCESO DE REGISTRO ("CONSÚLTAME") -> PANTALLA CARGANDO -> INICIO
+    // -------------------------------------------------------------------------
+    function processPatientAppointment(event) {
+      if (event) event.preventDefault();
+      const nombre = document.getElementById('input-nombre').value.trim();
+      const cedula = document.getElementById('input-cedula').value.trim();
+      const lugar = document.getElementById('input-lugar').value.trim();
+      const telefono = document.getElementById('input-telefono').value.trim();
+      const correo = document.getElementById('input-correo').value.trim();
+      const errorBox = document.getElementById('register-error-msg');
+
+      if (!nombre || !cedula || !lugar || !telefono || !correo) {
+        if (errorBox) errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add('hidden');
+
+      const summaryEl = document.getElementById('loading-patient-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `Procesando solicitud para ${nombre} (C.C. ${cedula} • ${lugar}) y asignando turno médico...`;
+      }
+
+      goScreen('screen-loading');
+
+      setTimeout(() => {
+        const folio = 'CV-' + Math.floor(10000 + Math.random() * 90000);
+        const box = document.getElementById('cita-confirmada-box');
+        const txt = document.getElementById('cita-confirmada-texto');
+        txt.textContent = `Paciente: ${nombre} • C.C. ${cedula} • Residencia: ${lugar} • Tel: ${telefono} • Turno asignado: ${folio}`;
+        box.classList.remove('hidden');
+
+        document.getElementById('patient-register-form').reset();
+        goScreen('screen-home');
+      }, 3800);
+    }
+  </script>
+</body>
+</html>
